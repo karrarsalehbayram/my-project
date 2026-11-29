@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم karrar.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1C1F4A;--purple:#6C4BFF;--pink:#FF5C8A;--orange:#FFA24C;--lime:#2ED3A0;--blue:#3D8BFF;--bg:#0f1126;--card:#1a1d3d;--card2:#23264d;--text:#fff;--muted:#b9bce0;--border:#34386b;--danger:#ff4d6d;--ok:#2ED3A0}
+*{box-sizing:border-box} body{margin:0;font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:#9d8cff} input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:#12142e;color:#fff;font-family:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple)}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-family:inherit;font-weight:800;font-size:15px}
+.btn{background:var(--purple);color:#fff}.btn:hover{filter:brightness(1.15)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}.btn-ok{background:var(--ok);color:#06281e}
+.btn-sm{padding:7px 12px;font-size:13px}
+.wrap{max-width:1060px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:14px 0}
+.muted{color:var(--muted);font-size:14px;line-height:1.8}
+h1{font-size:24px;margin:6px 0} h2{font-size:19px;margin:0 0 8px} h3{font-size:16px;margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:#fff;font-weight:700}
+.tab.active{background:var(--purple);border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pcard{background:var(--card2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.pcard img{width:100%;height:150px;object-fit:cover;display:block;background:#000}
+.pcard .body{padding:12px}.p.card .body{}
+.pcard .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:#12142e;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin:2px}
+.stat{display:inline-block;background:#12142e;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px}
+.hidden{display:none!important}
+#log{background:#0a0c1d;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;line-height:1.9;white-space:pre-wrap;max-height:260px;overflow:auto;direction:ltr;text-align:left}
+#log .ok{color:var(--lime)} #log .err{color:#ff8fa3}
+.notice{background:#2a1e00;border:1px solid #7a5a00;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.8}
+.okbox{background:#06281e;border:1px solid #1d7a5a;border-radius:12px;padding:12px 14px}
+.errbox{background:#3a0d18;border:1px solid #8a2438;border-radius:12px;padding:12px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.preview{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--border);display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><h1>🎨 لوحة تحكم karrar.tech</h1><div class="muted">رفع وحذف وتعديل أعمالك — بدون تعديل الكود يدوياً</div></div>
+    <div id="topActions" class="hidden">
+      <button class="btn-ghost btn-sm" onclick="openSite()">فتح الموقع ↗</button>
+      <button class="btn-ghost btn-sm" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="card">
+    <h2>الدخول للوحة التحكم</h2>
+    <p class="muted">الدخول يكون بتوكن GitHub (هو كلمة السر الحقيقية). التوكن ينحفظ بس بمتصفحك، وما ينكتب أبداً داخل ملفات الموقع، فلا أحد يكدر يشوفه من الكود.</p>
+    <div class="notice">كيف تسوي التوكن؟ افتح <b>github.com/settings/tokens</b> ← <b>Generate new token (classic)</b> ← اختر صلاحية <b>repo</b> فقط ← انسخ التوكن والصقه هنا. التوكن يظهر مرة واحدة بس، احفظه بمكان آمن.</div>
+    <div class="two">
+      <div><label>اسم المستخدم في GitHub (Owner)</label><input id="inOwner" placeholder="مثال: karrar-saleh" autocomplete="username"></div>
+      <div><label>اسم الريبو (Repository)</label><input id="inRepo" placeholder="الريبو اللي بيه index.html"></div>
+    </div>
+    <div class="two">
+      <div><label>الفرع (Branch)</label><input id="inBranch" value="hoplite/akragas-106df4c4"></div>
+      <div><label>التوكن (Personal Access Token)</label><input id="inToken" type="password" placeholder="ghp_..." autocomplete="current-password"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="inRemember" checked style="width:auto"> تذكرني على هذا الجهاز</label>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="login()">دخول للوحة التحكم</button>
+      <button class="btn-ghost" onclick="toggleToken()">إظهار / إخفاء التوكن</button>
+    </div>
+    <div id="loginMsg" style="margin-top:12px"></div>
+    <p class="muted">إذا ما تعرف اسم الريبو: افتح GitHub، دور الريبو اللي بيه ملف <b>index.html</b> مال موقعك، اسم الريبو مكتوب أعلى الصفحة.</p>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="topbar"><div><b id="repoLabel"></b> <span class="muted" id="shaLabel"></span></div><div><button class="btn-ghost btn-sm" onclick="loadSite()">↻ تحديث البيانات</button></div></div>
+      <div style="margin-top:10px"><span class="stat">📁 المشاريع: <b id="statProjects">0</b></span><span class="stat">⭐ المميزة: <b id="statFeatured">0</b></span><span class="stat">🖼️ الصورة الشخصية: <b id="statPortrait">—</b></span></div>
+      <div id="saveBar" class="hidden" style="margin-top:12px"><div class="okbox">عندك <b id="dirtyCount">0</b> تغيير غير محفوظ. <button class="btn-ok btn-sm" onclick="saveAll('حفظ التغييرات من الداشبورد')">💾 حفظ في GitHub الآن</button> <button class="btn-ghost btn-sm" onclick="loadSite()">تراجع عن التغييرات</button></div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="projects" onclick="showTab('projects')">📁 المشاريع</button>
+      <button class="tab" data-tab="add" onclick="showTab('add')">➕ إضافة مشروع</button>
+      <button class="tab" data-tab="portrait" onclick="showTab('portrait')">🖼️ الصورة الشخصية</button>
+      <button class="tab" data-tab="settings" onclick="showTab('settings')">⚙️ الإعدادات</button>
+      <button class="tab" data-tab="files" onclick="showTab('files')">🗂️ الملفات</button>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="tab-projects" class="tabpane">
+      <div class="card">
+        <div class="two">
+          <div><label>بحث</label><input id="q" placeholder="ابحث بالعنوان أو العميل..." oninput="renderProjects()"></div>
+          <div><label>التصنيف</label><select id="fCat" onchange="renderProjects()"><option value="">كل التصنيفات</option><option>social</option><option>logos</option><option>prints</option><option>campaigns</option><option>motion</option></select></div>
+        </div>
+        <div style="margin-top:10px"><label>التصنيف الفرعي (سوشيال فقط)</label><select id="fSub" onchange="renderProjects()"><option value="">الكل</option><option value="sports">sports — رياضة</option><option value="schools">schools — مدارس</option><option value="travel">travel — سياحة وسفر</option></select></div>
+      </div>
+      <div id="projectList" class="grid"></div>
+    </div>
+
+    <!-- ADD / EDIT -->
+    <div id="tab-add" class="tabpane hidden">
+      <div class="card">
+        <h2 id="formTitle">➕ إضافة مشروع جديد</h2>
+        <input type="hidden" id="editIndex" value="">
+        <label>صورة المشروع *</label>
+        <input type="file" id="fImage" accept="image/*,.webp" onchange="previewImage(this,'imgPreview')">
+        <img id="imgPreview" class="preview hidden" alt="">
+        <div class="muted">الأفضل: WebP أو JPG، أقل من 2MB. إذا ما رفعت صورة جديدة عند التعديل، تبقى الصورة القديمة.</div>
+        <div class="two">
+          <div><label>العنوان بالعربي *</label><input id="fTitleAr" placeholder="مثال: ديربي بغداد: الشرطة × الزوراء"></div>
+          <div><label>العنوان بالإنجليزي</label><input id="fTitleEn" placeholder="Baghdad Derby: Shorta vs Zawraa"></div>
+        </div>
+        <div class="two">
+          <div><label>العميل بالعربي</label><input id="fClientAr" placeholder="منبر الشرطة"></div>
+          <div><label>العميل بالإنجليزي</label><input id="fClientEn" placeholder="MNBR Shorta"></div>
+        </div>
+        <div class="two">
+          <div><label>السنة</label><input id="fYear" type="number" value="2026"></div>
+          <div><label>التصنيف</label><select id="fCat2" onchange="toggleSub()"><option value="social">social — سوشيال ميديا</option><option value="logos">logos — شعارات</option><option value="prints">prints — مطبوعات</option><option value="campaigns">campaigns — حملات</option><option value="motion">motion — موشن وذكاء اصطناعي</option></select></div>
+        </div>
+        <div class="two">
+          <div id="subWrap"><label>التصنيف الفرعي</label><select id="fSub2"><option value="sports">sports — رياضة</option><option value="schools">schools — مدارس</option><option value="travel">travel — سياحة وسفر</option><option value="">بدون تصنيف فرعي</option></select></div>
+          <div><label>الحجم في المعرض</label><select id="fSize"><option value="">تلقائي</option><option value="xl">xl — كبير</option><option value="wide">wide — عريض</option><option value="tall">tall — طويل</option></select></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="fFeatured" style="width:auto"> ⭐ مشروع مميز (يظهر في المقدمة)</label>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="submitProject()">💾 حفظ المشروع في GitHub</button>
+          <button class="btn-ghost" onclick="resetForm()">إلغاء / مشروع جديد</button>
+        </div>
+        <div id="formMsg" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <!-- PORTRAIT -->
+    <div id="tab-portrait" class="tabpane hidden">
+      <div class="card">
+        <h2>🖼️ الصورة الشخصية</h2>
+        <p class="muted">الصورة الحالية: <b id="portraitPath">—</b></p>
+        <img id="portraitImg" class="preview" alt="الصورة الشخصية الحالية" style="max-height:320px">
+        <label>رفع صورة جديدة (ستحل محل الصورة الحالية بنفس الاسم)</label>
+        <input type="file" id="portraitFile" accept="image/*,.webp" onchange="previewImage(this,'portraitPreview')">
+        <img id="portraitPreview" class="preview hidden" alt="">
+        <div style="margin-top:14px"><button class="btn" onclick="uploadPortrait()">⬆️ رفع الصورة الجديدة</button></div>
+        <div id="portraitMsg" style="margin-top:12px"></div>
+        <p class="muted">ملاحظة: إذا كانت صورتك بخلفية سوداء، ارفع نسخة PNG بخلفية شفافة (قصّ الصورة) حتى ما تطلع كمستطيل أسود في الواجهة.</p>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="tab-settings" class="tabpane hidden">
+      <div class="card">
+        <h2>⚙️ الإعدادات</h2>
+        <div class="two">
+          <div><label>سنوات الخبرة</label><input id="sYears" type="number"></div>
+          <div><label>عدد المشاريع</label><input id="sProjects" type="number"></div>
+        </div>
+        <label>عدد العملاء</label><input id="sClients" type="number">
+        <label>رقم واتساب (بالصيغة الدولية بدون +)</label><input id="sWa" dir="ltr" placeholder="9647711192078">
+        <label>الإيميل</label><input id="sEmail" dir="ltr">
+        <label>إنستغرام (رابط كامل)</label><input id="sIg" dir="ltr">
+        <label>بيهانس (رابط كامل)</label><input id="sBe" dir="ltr">
+        <label>بنترست (رابط كامل)</label><input id="sPin" dir="ltr">
+        <div style="margin-top:16px"><button class="btn" onclick="saveSettings()">💾 حفظ الإعدادات في GitHub</button></div>
+        <div id="settingsMsg" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <!-- FILES -->
+    <div id="tab-files" class="tabpane hidden">
+      <div class="card">
+        <h2>🗂️ ملفات الصور</h2>
+        <p class="muted">هذه ملفات مجلد <b>img/works/</b>. انتبه: حذف ملف مستخدم في مشروع سيكسر صورة ذلك المشروع.</p>
+        <button class="btn-ghost btn-sm" onclick="loadFiles()">↻ تحديث قائمة الملفات</button>
+        <div id="fileList" class="grid" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>السجل</h2><div id="log"></div></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+let S = {owner:'', repo:'', branch:'main', token:'', sha:'', original:'', config:null, projects:[], dirty:false, files:[]};
+const $ = id => document.getElementById(id);
+function log(msg, cls){ const d=document.createElement('div'); if(cls) d.className=cls; d.textContent=new Date().toLocaleTimeString('ar-IQ')+' — '+msg; $('log').appendChild(d); $('log').scrollTop=$('log').scrollHeight; }
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escQ(s){ return String(s??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function txt(v){ if(!v) return ''; if(typeof v==='string') return v; return v.ar||v.en||''; }
+function txtEn(v){ if(!v) return ''; if(typeof v==='string') return v; return v.en||v.ar||''; }
+function b64decode(b64){ const bin=atob(b64.replace(/\n/g,'')); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder('utf-8').decode(bytes); }
+function b64encode(str){ const bytes=new TextEncoder().encode(str); let bin=''; const CH=8192; for(let i=0;i<bytes.length;i+=CH) bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+CH)); return btoa(bin); }
+function fileToB64(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const buf=new Uint8Array(r.result); let bin=''; const CH=8192; for(let i=0;i<buf.length;i+=CH) bin+=String.fromCharCode.apply(null, buf.subarray(i,i+CH)); res(btoa(bin)); }; r.onerror=rej; r.readAsArrayBuffer(file); }); }
+function slugName(name){ return name.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF._-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'') || ('img-'+Date.now()); }
+async function gh(path, method, body){
+  const r = await fetch('https://api.github.com'+path, {method: method||'GET', headers:{'Authorization':'Bearer '+S.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'}, body: body?JSON.stringify(body):undefined});
+  const data = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error((data.message||('خطأ '+r.status)) + (data.documentation_url?' — راجع التوكن والصلاحيات':''));
+  return data;
+}
+function toggleToken(){ const i=$('inToken'); i.type = i.type==='password' ? 'text' : 'password'; }
+function openSite(){ window.open('https://karrar.tech/','_blank'); }
+function logout(){ localStorage.removeItem('karrar_admin'); sessionStorage.removeItem('karrar_admin'); location.reload(); }
+function showTab(name){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name)); document.querySelectorAll('.tabpane').forEach(p=>p.classList.add('hidden')); $('tab-'+name).classList.remove('hidden'); if(name==='files') loadFiles(); }
+function toggleSub(){ $('subWrap').style.display = $('fCat2').value==='social' ? '' : 'none'; }
+function previewImage(input, imgId){ const f=input.files && input.files[0]; const img=$(imgId); if(!f){ img.classList.add('hidden'); return; } img.src=URL.createObjectURL(f); img.classList.remove('hidden'); }
+function markDirty(){ S.dirty=true; $('saveBar').classList.remove('hidden'); $('dirtyCount').textContent='تغيير'; }
+
+async function login(){
+  S.owner=$('inOwner').value.trim(); S.repo=$('inRepo').value.trim(); S.branch=$('inBranch').value.trim()||'main'; S.token=$('inToken').value.trim();
+  if(!S.owner||!S.repo||!S.token){ $('loginMsg').innerHTML='<div class="errbox">املأ اسم المستخدم واسم الريبو والتوكن.</div>'; return; }
+  $('loginMsg').innerHTML='<div class="muted">جارٍ التحقق...</div>';
+  try{
+    const repo = await gh('/repos/'+S.owner+'/'+S.repo);
+    log('تم الاتصال بالريبو: '+repo.full_name,'ok');
+    const store = $('inRemember').checked ? localStorage : sessionStorage;
+    store.setItem('karrar_admin', JSON.stringify({owner:S.owner, repo:S.repo, branch:S.branch, token:S.token}));
+    $('loginBox').classList.add('hidden'); $('app').classList.remove('hidden'); $('topActions').classList.remove('hidden');
+    $('repoLabel').textContent = repo.full_name + ' ('+repo.default_branch+')';
+    await loadSite();
+  }catch(e){ $('loginMsg').innerHTML='<div class="errbox">فشل الدخول: '+esc(e.message)+'</div>'; log('فشل الدخول: '+e.message,'err'); }
+}
+async function loadSite(){
+  log('جارٍ تحميل index.html ...');
+  const data = await gh('/repos/'+S.owner+'/'+S.repo+'/contents/index.html?ref='+encodeURIComponent(S.branch));
+  S.sha=data.sha; S.original=b64decode(data.content);
+  $('shaLabel').textContent='آخر نسخة: '+S.sha.slice(0,7);
+  parseConfig();
+  $('statProjects').textContent=S.projects.length;
+  $('statFeatured').textContent=S.projects.filter(p=>p.featured).length;
+  $('statPortrait').textContent=S.config.portrait?.src||'—';
+  $('portraitPath').textContent=S.config.portrait?.src||'—';
+  $('portraitImg').src = S.config.portrait?.src ? ('https://karrar.tech/'+S.config.portrait.src) : '';
+  fillSettings();
+  renderProjects(); resetForm(); S.dirty=false; $('saveBar').classList.add('hidden');
+  log('تم التحميل: '+S.projects.length+' مشروع','ok');
+}
+function parseConfig(){
+  const start=S.original.indexOf('const CONFIG = ');
+  if(start===-1) throw new Error('لم أجد CONFIG في index.html — هل هذا ملف الموقع الصحيح؟');
+  const endMarker='\n};\n/* ======================= END OF CONFIG';
+  const end=S.original.indexOf(endMarker, start);
+  if(end===-1) throw new Error('لم أجد نهاية CONFIG في index.html');
+  const objText=S.original.slice(start+'const CONFIG = '.length, end+2);
+  S.config=new Function('return ('+objText+')')();
+  S.projects=Array.isArray(S.config.projects)?S.config.projects:[];
+}
+function buildHtml(){
+  let text=S.original;
+  const pStart=text.indexOf('  projects: [');
+  const pEndMarker='\n  ],\n\n  /* TRANSLATIONS';
+  const pEnd=text.indexOf(pEndMarker, pStart);
+  if(pStart===-1||pEnd===-1) throw new Error('لم أجد مصفوفة المشاريع في index.html');
+  const inner=S.projects.map(p=>'    '+JSON.stringify(p)+',').join('\n');
+  text=text.slice(0, pStart+'  projects: [\n'.length)+inner+text.slice(pEnd);
+  const portraitSrc=S.config.portrait?.src||'img/karrar.webp';
+  text=text.replace(/portrait:\s*\{\s*src:\s*'[^']*'\s*\}/, "portrait: { src: '"+escQ(portraitSrc)+"' }");
+  const c=S.config.counters||{};
+  text=text.replace(/counters:\s*\{[^}]*\}/s, 'counters: {\n    years:    '+(c.years??3)+',\n    projects: '+(c.projects??S.projects.length)+',\n    clients: '+(c.clients??40)+'\n  }');
+  const so=S.config.social||{};
+  const soc="social: {\n    whatsappNumber: '"+escQ(so.whatsappNumber||'')+"',\n    email:     '"+escQ(so.email||'')+"',\n    instagram: '"+escQ(so.instagram||'')+"',\n    behance:   '"+escQ(so.behance||'')+"',\n    pinterest: '"+escQ(so.pinterest||'')+"'\n  }";
+  text=text.replace(/social:\s*\{[^}]*\}/s, soc);
+  return text;
+}
+async function saveAll(message){
+  try{
+    log('جارٍ حفظ index.html في GitHub ...');
+    const newText=buildHtml();
+    // verify it still parses
+    const s2=newText.indexOf('const CONFIG = '); const e2=newText.indexOf('\n};\n/* ======================= END OF CONFIG', s2);
+    new Function('return ('+newText.slice(s2+'const CONFIG = '.length, e2+2)+')')();
+    const res=await gh('/repos/'+S.owner+'/'+S.repo+'/contents/index.html', 'PUT', {message: message||'تحديث الموقع من الداشبورد', content: b64encode(newText), sha: S.sha, branch: S.branch});
+    S.sha=res.content.sha; S.original=newText; S.dirty=false; $('saveBar').classList.add('hidden');
+    $('shaLabel').textContent='آخر نسخة: '+S.sha.slice(0,7);
+    log('تم الحفظ بنجاح. الموقع يتحدث خلال دقيقة تقريباً.','ok');
+    return true;
+  }catch(e){ log('فشل الحفظ: '+e.message,'err'); alert('فشل الحفظ: '+e.message); return false; }
+}
+</script>
+
+<script>
+'use strict';
+function renderProjects(){
+  const q=($('q').value||'').trim(); const cat=$('fCat').value; const sub=$('fSub').value;
+  const list=S.projects.map((p,i)=>({p,i})).filter(({p})=>{
+    if(cat && p.cat!==cat) return false;
+    if(sub && p.sub!==sub) return false;
+    if(q && !(txt(p.title)+' '+txt(p.client)+' '+(p.src||'')).includes(q)) return false;
+    return true;
+  });
+  $('statProjects').textContent=S.projects.length;
+  $('statFeatured').textContent=S.projects.filter(p=>p.featured).length;
+  const box=$('projectList');
+  if(!list.length){ box.innerHTML='<div class="card muted">لا توجد مشاريع مطابقة.</div>'; return; }
+  box.innerHTML=list.map(({p,i})=>{
+    const src=p.src ? ('https://karrar.tech/'+p.src) : '';
+    const img=src?'<img src="'+esc(src)+'" loading="lazy" alt="">':'<div style="height:150px;display:flex;align-items:center;justify-content:center;background:#000;color:#888">بدون صورة</div>';
+    return '<div class="pcard">'+img+'<div class="body"><b>'+esc(txt(p.title)||'بدون عنوان')+'</b><div class="muted" style="font-size:13px">'+esc(txt(p.client)||'')+' — '+(p.year||'')+'</div><div><span class="badge">'+esc(p.cat||'')+'</span>'+(p.sub?'<span class="badge">'+esc(p.sub)+'</span>':'')+(p.featured?'<span class="badge">⭐ مميز</span>':'')+'</div><div class="muted" style="font-size:12px;direction:ltr;text-align:left">'+esc(p.src||'')+'</div><div class="row"><button class="btn btn-sm" onclick="editProject('+i+')">تعديل</button><button class="btn-danger btn-sm" onclick="deleteProject('+i+')">حذف</button></div></div></div>';
+  }).join('');
+}
+function resetForm(){
+  $('editIndex').value=''; $('formTitle').textContent='➕ إضافة مشروع جديد'; $('formMsg').innerHTML='';
+  $('fImage').value=''; $('imgPreview').classList.add('hidden');
+  $('fTitleAr').value=''; $('fTitleEn').value=''; $('fClientAr').value=''; $('fClientEn').value=''; $('fYear').value='2026';
+  $('fCat2').value='social'; $('fSub2').value='sports'; $('fSize').value=''; $('fFeatured').checked=false; toggleSub();
+}
+function editProject(i){
+  const p=S.projects[i]; if(!p) return;
+  $('editIndex').value=String(i); $('formTitle').textContent='✏️ تعديل مشروع';
+  $('fTitleAr').value=txt(p.title); $('fTitleEn').value=txtEn(p.title);
+  $('fClientAr').value=txt(p.client); $('fClientEn').value=txtEn(p.client);
+  $('fYear').value=p.year||2026; $('fCat2').value=p.cat||'social'; $('fSub2').value=p.sub||''; $('fSize').value=p.size||''; $('fFeatured').checked=!!p.featured;
+  const img=$('imgPreview'); if(p.src){ img.src='https://karrar.tech/'+p.src; img.classList.remove('hidden'); } else img.classList.add('hidden');
+  toggleSub(); showTab('add'); window.scrollTo({top:0,behavior:'smooth'});
+  $('formMsg').innerHTML='<div class="notice">تعديل المشروع رقم '+(i+1)+' — الصورة الحالية: <b>'+esc(p.src||'بدون صورة')+'</b>. إذا ما اخترت صورة جديدة، تبقى القديمة.</div>';
+}
+async function uploadImageFile(file, folder){
+  const clean=slugName(file.name);
+  let name=clean, n=1;
+  while(true){
+    try{ await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+folder+'/'+name+'?ref='+encodeURIComponent(S.branch)); name=clean.replace(/(\.[^.]+)$/, '-'+(n++)+'$1'); }
+    catch(e){ break; }
+  }
+  const path=folder+'/'+name;
+  log('رفع '+path+' ...');
+  const content=await fileToB64(file);
+  await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+path, 'PUT', {message:'رفع صورة '+name+' من الداشبورد', content, branch:S.branch});
+  log('تم رفع '+path,'ok');
+  return path;
+}
+async function submitProject(){
+  const titleAr=$('fTitleAr').value.trim(); if(!titleAr){ $('formMsg').innerHTML='<div class="errbox">اكتب العنوان بالعربي أولاً.</div>'; return; }
+  const file=$('fImage').files && $('fImage').files[0];
+  const idx=$('editIndex').value; const isEdit=idx!==''; const old=isEdit?S.projects[Number(idx)]:null;
+  $('formMsg').innerHTML='<div class="muted">جارٍ الحفظ... لا تغلق الصفحة.</div>';
+  try{
+    let src=old?old.src:''; let full=old?old.full:'';
+    if(file){
+      if(file.size>8*1024*1024) throw new Error('الصورة أكبر من 8MB — صغّرها قبل الرفع.');
+      src=await uploadImageFile(file, 'img/works'); full=src;
+    }
+    if(!src) throw new Error('اختر صورة للمشروع.');
+    const title={ar:titleAr, en:$('fTitleEn').value.trim()||titleAr};
+    const clientAr=$('fClientAr').value.trim(), clientEn=$('fClientEn').value.trim();
+    const client=(clientAr||clientEn)?{ar:clientAr||clientEn, en:clientEn||clientAr}:undefined;
+    const cat=$('fCat2').value;
+    const proj=Object.assign({}, old||{}, {cat, src, full: full||src, title, year: Number($('fYear').value)||2026, featured: $('fFeatured').checked});
+    if(client) proj.client=client; else delete proj.client;
+    if(cat==='social') proj.sub=$('fSub2').value||undefined; else delete proj.sub;
+    if($('fSize').value) proj.size=$('fSize').value; else delete proj.size;
+    if(!proj.sub) delete proj.sub;
+    if(isEdit) S.projects[Number(idx)]=proj; else S.projects.unshift(proj);
+    const ok=await saveAll(isEdit?'تعديل مشروع: '+titleAr:'إضافة مشروع جديد: '+titleAr);
+    if(ok){ $('formMsg').innerHTML='<div class="okbox">✅ تم الحفظ! الموقع يتحدث خلال دقيقة. <a href="https://karrar.tech/" target="_blank">فتح الموقع</a></div>'; renderProjects(); resetForm(); showTab('projects'); }
+  }catch(e){ $('formMsg').innerHTML='<div class="errbox">فشل: '+esc(e.message)+'</div>'; log('فشل حفظ المشروع: '+e.message,'err'); }
+}
+async function deleteProject(i){
+  const p=S.projects[i]; if(!p) return;
+  const alsoFile = p.src && p.src.startsWith('img/works/') && !S.projects.some((x,j)=>j!==i && x.src===p.src);
+  if(!confirm('حذف المشروع "'+txt(p.title)+'" نهائياً؟'+(alsoFile?'\nوسيتم حذف ملف الصورة أيضاً.':''))) return;
+  try{
+    S.projects.splice(i,1);
+    const ok=await saveAll('حذف مشروع: '+txt(p.title));
+    if(!ok) return;
+    if(alsoFile){
+      try{ const f=await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+p.src+'?ref='+encodeURIComponent(S.branch)); await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+p.src, 'DELETE', {message:'حذف صورة '+p.src, sha:f.sha, branch:S.branch}); log('تم حذف ملف الصورة '+p.src,'ok'); }
+      catch(e){ log('لم يتم حذف ملف الصورة (قد يكون مستخدماً أو غير موجود): '+e.message,'err'); }
+    }
+    renderProjects(); log('تم حذف المشروع','ok');
+  }catch(e){ alert('فشل الحذف: '+e.message); }
+}
+async function uploadPortrait(){
+  const file=$('portraitFile').files && $('portraitFile').files[0];
+  if(!file){ $('portraitMsg').innerHTML='<div class="errbox">اختر صورة أولاً.</div>'; return; }
+  $('portraitMsg').innerHTML='<div class="muted">جارٍ الرفع...</div>';
+  try{
+    const path=S.config.portrait?.src||'img/karrar.webp';
+    const content=await fileToB64(file);
+    let sha; try{ const cur=await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+path+'?ref='+encodeURIComponent(S.branch)); sha=cur.sha; }catch(e){}
+    await gh('/repos/'+S.owner+'/'+S.repo+'/contents/'+path, 'PUT', {message:'تحديث الصورة الشخصية من الداشبورد', content, sha, branch:S.branch});
+    $('portraitImg').src='https://karrar.tech/'+path+'?t='+Date.now();
+    $('portraitMsg').innerHTML='<div class="okbox">✅ تم رفع الصورة الشخصية! تحدث خلال دقيقة.</div>';
+    log('تم رفع الصورة الشخصية','ok');
+  }catch(e){ $('portraitMsg').innerHTML='<div class="errbox">فشل: '+esc(e.message)+'</div>'; }
+}
+function fillSettings(){
+  const c=S.config.counters||{}, s=S.config.social||{};
+  $('sYears').value=c.years??''; $('sProjects').value=c.projects??''; $('sClients').value=c.clients??'';
+  $('sWa').value=s.whatsappNumber||''; $('sEmail').value=s.email||''; $('sIg').value=s.instagram||''; $('sBe').value=s.behance||''; $('sPin').value=s.pinterest||'';
+}
+async function saveSettings(){
+  S.config.counters={years:Number($('sYears').value)||0, projects:Number($('sProjects').value)||0, clients:Number($('sClients').value)||0};
+  S.config.social={whatsappNumber:$('sWa').value.trim(), email:$('sEmail').value.trim(), instagram:$('sIg').value.trim(), behance:$('sBe').value.trim(), pinterest:$('sPin').value.trim()};
+  const ok=await saveAll('تحديث الإعدادات من الداشبورد');
+  $('settingsMsg').innerHTML=ok?'<div class="okbox">✅ تم حفظ الإعدادات.</div>':'<div class="errbox">فشل الحفظ — راجع السجل.</div>';
+}
+async function loadFiles(){
+  const box=$('fileList'); box.innerHTML='<div class="muted">جارٍ التحميل...</div>';
+  try{
+    const data=await gh('/repos/'+S.owner+'/'+S.repo+'/contents/img/works?ref='+encodeURIComponent(S.branch));
+    S.files=Array.isArray(data)?data.filter(f=>f.type==='file'):[];
+    if(!S.files.length){ box.innerHTML='<div class="muted">المجلد فارغ.</div>'; return; }
+    box.innerHTML=S.files.map((f,i)=>{
+      const used=S.projects.some(p=>p.src==='img/works/'+f.name);
+      return '<div class="pcard"><img src="https://karrar.tech/img/works/'+esc(f.name)+'" loading="lazy" alt=""><div class="body"><b style="font-size:13px;word-break:break-all">'+esc(f.name)+'</b><div class="muted" style="font-size:12px">'+(f.size?Math.round(f.size/1024)+' KB':'')+' '+(used?'• مستخدم في مشروع':'• غير مستخدم')+'</div><div class="row"><button class="btn-danger btn-sm" onclick="deleteFile('+i+')">حذف الملف</button></div></div></div>';
+    }).join('');
+    log('ملفات img/works: '+S.files.length,'ok');
+  }catch(e){ box.innerHTML='<div class="errbox">فشل تحميل الملفات: '+esc(e.message)+'</div>'; }
+}
+async function deleteFile(i){
+  const f=S.files[i]; if(!f) return;
+  const used=S.projects.some(p=>p.src==='img/works/'+f.name);
+  if(used && !confirm('هذا الملف مستخدم في مشروع! حذفه سيكسر صورة المشروع. متأكد؟')) return;
+  if(!used && !confirm('حذف الملف '+f.name+' نهائياً؟')) return;
+  try{ await gh('/repos/'+S.owner+'/'+S.repo+'/contents/img/works/'+f.name, 'DELETE', {message:'حذف ملف '+f.name+' من الداشبورد', sha:f.sha, branch:S.branch}); log('تم حذف '+f.name,'ok'); loadFiles(); }
+  catch(e){ alert('فشل الحذف: '+e.message); }
+}
+// restore saved login
+(function(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('karrar_admin')||sessionStorage.getItem('karrar_admin')||'null');
+    if(saved){ $('inOwner').value=saved.owner||''; $('inRepo').value=saved.repo||''; $('inBranch').value=saved.branch||'main'; $('inToken').value=saved.token||''; }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
