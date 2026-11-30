@@ -89,6 +89,23 @@ h1{font-size:24px;margin:6px 0} h2{font-size:19px;margin:0 0 8px} h3{font-size:1
       <button class="tab" data-tab="portrait" onclick="showTab('portrait')">🖼️ الصورة الشخصية</button>
       <button class="tab" data-tab="settings" onclick="showTab('settings')">⚙️ الإعدادات</button>
       <button class="tab" data-tab="files" onclick="showTab('files')">🗂️ الملفات</button>
+      <button class="tab" data-tab="content" onclick="showTab('content')">💬 الآراء والخدمات</button>
+    </div>
+
+    <!-- CONTENT (testimonials + services) -->
+    <div id="tab-content" class="tabpane hidden">
+      <div class="card">
+        <h2>💬 آراء العملاء</h2>
+        <p class="muted">عدّل نص الرأي والجهة بالعربي والإنجليزي ثم احفظ. الاسم فارغ في الموقع حالياً — املأه إذا تريد يظهر اسم العميل.</p>
+        <div id="testiWrap"></div>
+      </div>
+      <div class="card">
+        <h2>🛠️ الخدمات</h2>
+        <p class="muted">عنوان ووصف كل خدمة بالعربي والإنجليزي.</p>
+        <div id="servWrap"></div>
+      </div>
+      <button class="btn-ok" onclick="saveContent()">💾 حفظ الآراء والخدمات</button>
+      <div id="contentMsg" style="margin-top:10px"></div>
     </div>
 
     <!-- PROJECTS -->
@@ -207,7 +224,7 @@ async function gh(path, method, body){
 function toggleToken(){ const i=$('inToken'); i.type = i.type==='password' ? 'text' : 'password'; }
 function openSite(){ window.open('https://karrar.tech/','_blank'); }
 function logout(){ localStorage.removeItem('karrar_admin'); sessionStorage.removeItem('karrar_admin'); location.reload(); }
-function showTab(name){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name)); document.querySelectorAll('.tabpane').forEach(p=>p.classList.add('hidden')); $('tab-'+name).classList.remove('hidden'); if(name==='files') loadFiles(); }
+function showTab(name){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name)); document.querySelectorAll('.tabpane').forEach(p=>p.classList.add('hidden')); $('tab-'+name).classList.remove('hidden'); if(name==='files') loadFiles(); if(name==='content') renderContent(); }
 function toggleSub(){ $('subWrap').style.display = $('fCat2').value==='social' ? '' : 'none'; }
 function previewImage(input, imgId){ const f=input.files && input.files[0]; const img=$(imgId); if(!f){ img.classList.add('hidden'); return; } img.src=URL.createObjectURL(f); img.classList.remove('hidden'); }
 function markDirty(){ S.dirty=true; $('saveBar').classList.remove('hidden'); $('dirtyCount').textContent='تغيير'; }
@@ -263,6 +280,20 @@ function buildHtml(){
   text=text.replace(/portrait:\s*\{\s*src:\s*'[^']*'\s*\}/, "portrait: { src: '"+escQ(portraitSrc)+"' }");
   const c=S.config.counters||{};
   text=text.replace(/counters:\s*\{[^}]*\}/s, 'counters: {\n    years:    '+(c.years??3)+',\n    projects: '+(c.projects??S.projects.length)+',\n    clients: '+(c.clients??40)+'\n  }');
+  const tr=S.config.translations||{};
+  const repItems=(label, items, fields)=>{
+    const li=text.indexOf("label:'"+label+"'");
+    if(li===-1) throw new Error('لم أجد قسم '+label+' في index.html');
+    const is=text.indexOf('items:[', li);
+    const close=text.indexOf('\n        ]\n', is);
+    if(is===-1||close===-1) throw new Error('لم أجد items في قسم '+label);
+    const lines=items.map(it=>'          { '+fields.map(f=>f+":'"+escQ(it[f]||'')+"'").join(', ')+' },').join('\n');
+    text=text.slice(0, is+'items:['.length)+'\n'+lines+text.slice(close);
+  };
+  if(tr.ar?.testimonials?.items) repItems('آراء العملاء', tr.ar.testimonials.items, ['quote','name','role']);
+  if(tr.en?.testimonials?.items) repItems('Testimonials', tr.en.testimonials.items, ['quote','name','role']);
+  if(tr.ar?.services?.items) repItems('خدماتي', tr.ar.services.items, ['title','desc']);
+  if(tr.en?.services?.items) repItems('Services', tr.en.services.items, ['title','desc']);
   const so=S.config.social||{};
   const soc="social: {\n    whatsappNumber: '"+escQ(so.whatsappNumber||'')+"',\n    email:     '"+escQ(so.email||'')+"',\n    instagram: '"+escQ(so.instagram||'')+"',\n    behance:   '"+escQ(so.behance||'')+"',\n    pinterest: '"+escQ(so.pinterest||'')+"'\n  }";
   text=text.replace(/social:\s*\{[^}]*\}/s, soc);
@@ -388,6 +419,33 @@ async function uploadPortrait(){
     $('portraitMsg').innerHTML='<div class="okbox">✅ تم رفع الصورة الشخصية! تحدث خلال دقيقة.</div>';
     log('تم رفع الصورة الشخصية','ok');
   }catch(e){ $('portraitMsg').innerHTML='<div class="errbox">فشل: '+esc(e.message)+'</div>'; }
+}
+function renderContent(){
+  const tr=S.config.translations||{};
+  const ta=(tr.ar?.testimonials?.items)||[], te=(tr.en?.testimonials?.items)||[];
+  $('testiWrap').innerHTML=ta.map((it,i)=>`
+  <div class="card" style="margin-bottom:12px"><b>رأي ${i+1}</b>
+  <label>النص (عربي)<textarea id="tQAr${i}" rows="2">${esc(it.quote||'')}</textarea></label>
+  <label>النص (English)<textarea id="tQEn${i}" rows="2">${esc(te[i]?.quote||'')}</textarea></label>
+  <div class="two"><div><label>الجهة (عربي)<input id="tRoleAr${i}" value="${esc(it.role||'')}"></label></div>
+  <div><label>الجهة (English)<input id="tRoleEn${i}" value="${esc(te[i]?.role||'')}"></label></div></div>
+  <label>اسم العميل (يظهر في الموقع إذا ملأته)<input id="tName${i}" value="${esc(it.name||'')}"></label></div>`).join('');
+  const sa=(tr.ar?.services?.items)||[], se=(tr.en?.services?.items)||[];
+  $('servWrap').innerHTML=sa.map((it,i)=>`
+  <div class="card" style="margin-bottom:12px"><b>خدمة ${i+1}</b>
+  <div class="two"><div><label>العنوان (عربي)<input id="sTitleAr${i}" value="${esc(it.title||'')}"></label></div>
+  <div><label>Title (English)<input id="sTitleEn${i}" value="${esc(se[i]?.title||'')}"></label></div></div>
+  <label>الوصف (عربي)<textarea id="sDescAr${i}" rows="2">${esc(it.desc||'')}</textarea></label>
+  <label>Description (English)<textarea id="sDescEn${i}" rows="2">${esc(se[i]?.desc||'')}</textarea></label></div>`).join('');
+}
+async function saveContent(){
+  const tr=S.config.translations||{};
+  const ta=tr.ar.testimonials.items, te=tr.en.testimonials.items;
+  ta.forEach((it,i)=>{ it.quote=$('tQAr'+i).value; it.role=$('tRoleAr'+i).value; it.name=$('tName'+i).value; te[i].quote=$('tQEn'+i).value; te[i].role=$('tRoleEn'+i).value; te[i].name=$('tName'+i).value; });
+  const sa=tr.ar.services.items, se=tr.en.services.items;
+  sa.forEach((it,i)=>{ it.title=$('sTitleAr'+i).value; it.desc=$('sDescAr'+i).value; se[i].title=$('sTitleEn'+i).value; se[i].desc=$('sDescEn'+i).value; });
+  const ok=await saveAll('تحديث الآراء والخدمات من الداشبورد');
+  $('contentMsg').innerHTML=ok?'<div class="okbox">✅ تم حفظ الآراء والخدمات.</div>':'<div class="errbox">فشل الحفظ — راجع السجل.</div>';
 }
 function fillSettings(){
   const c=S.config.counters||{}, s=S.config.social||{};
