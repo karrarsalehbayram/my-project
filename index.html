@@ -517,7 +517,7 @@ html[lang="ar"] .hero-title.stack .ln + .ln{margin-top:-.28em}
 .portrait img,.portrait .sil{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .portrait .fig{position:absolute;inset:0}
 /* pop-out: everything above the disc centre shows, below it only what's inside the disc (disc = 88% wide, 3% from bottom → centre at 64% height) */
-.portrait .fig::before{content:"";position:absolute;left:4%;right:4%;top:0;bottom:0;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,transparent 78%)} .portrait .fig img{mask:none;-webkit-mask:none;filter:drop-shadow(0 18px 24px rgba(28,31,74,.25))}
+.portrait .fig::before{content:"";position:absolute;left:4%;right:4%;top:0;bottom:0;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,transparent 78%)} .portrait .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;mask:none;-webkit-mask:none;filter:drop-shadow(0 18px 24px rgba(28,31,74,.25))} .portrait .fig img.portrait-top{clip-path:inset(0 0 36% 0);-webkit-clip-path:inset(0 0 36% 0)} .portrait .fig img.portrait-disc{clip-path:ellipse(44% 33% at 50% 64%);-webkit-clip-path:ellipse(44% 33% at 50% 64%)}
 .camps{display:flex;flex-direction:column;gap:clamp(44px,6vw,80px)}
 .camp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:clamp(16px,2vw,24px);padding-bottom:14px;border-bottom:1px solid var(--card-line)}
 .camp-head h3{font-family:var(--f-head);font-weight:400;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.2}
@@ -1149,7 +1149,7 @@ function renderShapes() {
 function renderPortrait() {
   const el = $('#portrait');
   if (C.portrait.src) {
-    el.innerHTML = `<div class="ring"></div><div class="fig"><div class="disc"></div><img src="${esc(C.portrait.src)}" alt="${esc(t('hero.portraitAlt'))}" decoding="async" fetchpriority="high"></div>`;
+    el.innerHTML = `<div class="ring"></div><div class="fig"><div class="disc"></div><img class="portrait-top" src="${esc(C.portrait.src)}" alt="${esc(t('hero.portraitAlt'))}" decoding="async" fetchpriority="high"><img class="portrait-disc" src="${esc(C.portrait.src)}" alt="" aria-hidden="true" decoding="async"></div>`;
   } else {
     // PLACEHOLDER portrait silhouette
     el.innerHTML = `<div class="ring"></div><div class="disc"></div>
