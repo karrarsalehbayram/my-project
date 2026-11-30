@@ -224,8 +224,8 @@ footer.site{border-top:1px solid var(--line);padding:44px 0 30px}
 .hero-stage{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.05fr) minmax(0,.92fr);gap:clamp(18px,3vw,44px);align-items:center}
 .hero-center{text-align:center}
 .hero-center .portrait{margin:20px auto 0;max-width:290px}
-.hero-name{font-size:1.05rem;font-weight:800;color:var(--muted);margin:18px 0 0}
-.hero-name-big{color:var(--ink);font-size:1.5em;font-weight:900}
+.hero-name{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:900;color:var(--ink);margin:18px 0 0;line-height:1.1}
+.hero-name-big{color:var(--violet);font-size:1em;font-weight:900}
 .hero .hero-title{font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.18;font-weight:900;margin:10px 0 10px}
 .hero-title em{font-style:normal;color:var(--violet)}
 .hero-center .cta-row{justify-content:center}
@@ -322,11 +322,7 @@ footer.site{border-top:1px solid var(--line);padding:44px 0 30px}
         <img class="p-disc" src="img/karrar.webp" alt="" aria-hidden="true">
         <img class="p-top" src="img/karrar.webp" alt="صورة كرار صالح" data-i18n-attr="alt:hero.portraitAlt">
       </div>
-      <p class="hero-name"><span data-i18n="hero.line1">أنا</span> <span class="hero-name-big" data-i18n="hero.line2">كرار</span></p>
-      <h1 class="hero-title">
-        <span class="hl-line" data-hl="ar">تصميم <em>يوقف التمرير</em>،<br>وفكرة <em>تبقى بالبال</em></span>
-        <span class="hl-line" data-hl="en" hidden>Design that <em>stops the scroll</em>,<br>an idea that <em>stays in mind</em></span>
-      </h1>
+      <h1 class="hero-name"><span data-i18n="hero.line1">أنا</span> <span class="hero-name-big" data-i18n="hero.line2">كرار</span></h1>
       <p class="role"><span data-i18n="hero.sub">مصمم سوشيال ميديا ومحترف ذكاء اصطناعي</span></p>
       <p class="based" data-i18n="hero.based">بغداد، العراق · مستقل منذ 2023</p>
       <div class="cta-row">
