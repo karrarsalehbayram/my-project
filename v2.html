@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كرار صالح | مصمم سوشيال ميديا ومحترف ذكاء اصطناعي</title>
+<meta name="description" content="معرض أعمال كرار صالح، مصمم سوشيال ميديا ومحترف ذكاء اصطناعي من بغداد: تصاميم سوشيال ميديا، شعارات، مطبوعات، حملات إعلانية وموشن جرافيك.">
+<meta name="author" content="Karrar Saleh">
+<meta name="theme-color" content="#0A0A0F">
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karrar Saleh — Social Media Designer & AI Specialist">
+<meta property="og:description" content="Social media design, logos, prints, ad campaigns and AI-powered motion graphics from Baghdad, Iraq.">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://karrar.tech/">
+<meta property="og:image" content="https://karrar.tech/img/karrar.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karrar Saleh — Social Media Designer & AI Specialist">
+<meta name="twitter:description" content="Social media design, logos, prints, ad campaigns and AI-powered motion graphics.">
+<meta name="twitter:image" content="https://karrar.tech/img/karrar.webp">
+<link rel="canonical" href="https://karrar.tech/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="preload" as="image" href="img/karrar.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+/* ================= V2 IDENTITY — dark & bold ================= */
+:root{
+  --bg:#0A0A0F; --bg2:#0E0E18; --surface:#12121C; --surface2:#171726;
+  --violet:#8B5CF6; --violet2:#A855F7; --violet-deep:#6D28D9; --fuchsia:#D946EF;
+  --grad:linear-gradient(135deg,#8B5CF6,#A855F7 55%,#D946EF);
+  --text:#F5F3FF; --muted:#A1A1B5; --muted2:#71718A;
+  --line:rgba(139,92,246,.22); --line2:rgba(255,255,255,.08);
+  --radius:20px; --radius-sm:14px;
+  --shadow:0 20px 50px rgba(0,0,0,.5);
+  --glow:0 0 60px rgba(139,92,246,.45);
+  --f-body:'Tajawal','Space Grotesk',system-ui,sans-serif;
+  --f-en:'Space Grotesk','Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);line-height:1.7;overflow-x:hidden}
+html[lang="en"] body{font-family:var(--f-en)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+section{padding-block:clamp(64px,9vw,110px)}
+h1,h2,h3{line-height:1.25;font-weight:900}
+.display{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.01em}
+.sec-label{display:inline-flex;align-items:center;gap:8px;color:var(--violet2);font-weight:800;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+html[lang="ar"] .sec-label{letter-spacing:0;font-size:1rem}
+.sec-label::before{content:"";width:34px;height:2px;background:var(--grad);border-radius:2px}
+.sec-head{margin-bottom:clamp(24px,4vw,44px)}
+.sec-head h2{margin-top:10px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:10px}
+.muted{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font-weight:900;font-size:1.5rem;letter-spacing:.02em}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:clamp(14px,2.5vw,32px);list-style:none}
+.nav-links a{font-weight:700;font-size:.95rem;color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.8rem}
+.lang-btn:hover{border-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:800;font-size:.95rem;border:1px solid transparent;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.45)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(139,92,246,.08)}
+.btn-ghost:hover{border-color:var(--violet)}
+.btn-sm{padding:9px 18px;font-size:.85rem}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:1.2rem;padding:6px 12px}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:clamp(48px,7vw,90px) 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 65%);top:-180px;inset-inline-end:-140px;pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,70,239,.16),transparent 65%);bottom:-160px;inset-inline-start:-120px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(139,92,246,.12);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:700;color:#D8B4FE}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+.hero h1{font-size:clamp(3rem,8.5vw,5.6rem);line-height:1.05;margin:20px 0 8px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:700;color:#DDD6FE}
+.hero .based{color:var(--muted);margin-top:12px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-stats{display:flex;gap:clamp(20px,4vw,44px);margin-top:36px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:1.6rem;font-weight:900}
+.hero-stats div span{color:var(--muted);font-size:.9rem}
+
+/* Portrait — head out, body inside the violet disc (no fragile mask) */
+.portrait{position:relative;aspect-ratio:3/4;width:100%;max-width:430px;margin-inline:auto}
+.portrait::before{content:"";position:absolute;inset:12% 4% 0;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.5),rgba(168,85,247,.12) 60%,transparent 72%);filter:blur(28px);z-index:0}
+.portrait .disc{position:absolute;left:2%;right:2%;top:26%;bottom:2%;border-radius:50%;background:radial-gradient(circle at 50% 32%,#C084FC,#8B5CF6 42%,#6D28D9 68%,#2E1065);box-shadow:0 0 70px rgba(139,92,246,.55),0 0 140px rgba(168,85,247,.22);z-index:1}
+.portrait .ring{position:absolute;left:-3%;right:-3%;top:21%;bottom:-3%;border:1.5px dashed rgba(168,85,247,.4);border-radius:50%;z-index:1}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .p-disc{clip-path:ellipse(48% 36% at 50% 63%);z-index:2}
+.portrait .p-top{clip-path:inset(0 0 60% 0);z-index:3}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--line);padding-block:18px;overflow:hidden;background:var(--bg2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee-track span{font-weight:900;font-size:1.15rem;white-space:nowrap;padding-inline:18px;color:#C4B5FD}
+.marquee-track span i{color:var(--violet2);font-style:normal;padding-inline-start:36px}
+@keyframes scroll{to{transform:translateX(50%)}}
+html[dir="rtl"] .marquee-track{animation-name:scrollR}
+@keyframes scrollR{to{transform:translateX(-50%)}}
+
+/* ---------- About / counters ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+.about p.bio{color:#D4D4E0;font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.counter{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:26px 18px;text-align:center}
+.counter b{display:block;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter span{color:var(--muted);font-size:.9rem}
+
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:26px;transition:border-color .3s,transform .3s}
+.svc:hover{border-color:var(--violet);transform:translateY(-4px)}
+.svc .num{font-family:var(--f-en);font-weight:700;color:var(--violet2);font-size:.9rem;letter-spacing:.1em}
+.svc h3{margin:12px 0 8px;font-size:1.2rem}
+.svc p{color:var(--muted);font-size:.97rem}
+.svc:first-child{border-color:rgba(139,92,246,.45)}
+
+/* ---------- Projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.subfilters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.fbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;transition:all .25s}
+.fbtn:hover{color:var(--text);border-color:var(--violet)}
+.fbtn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(139,92,246,.4)}
+.count-note{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--violet)}
+.card .thumb{aspect-ratio:4/5;overflow:hidden;background:var(--surface2)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .thumb .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(150deg,#2E1065,#6D28D9 55%,#A855F7);font-weight:800;font-size:1.05rem}
+.card-body{padding:14px 16px}
+.card-body h3{font-size:1rem;font-weight:800}
+.card-body p{color:var(--muted);font-size:.85rem;margin-top:2px}
+.tag{display:inline-block;background:rgba(139,92,246,.16);color:#D8B4FE;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;margin-bottom:8px}
+.behance-link{display:inline-flex;margin-top:26px;color:#C4B5FD;font-weight:700;border-bottom:1px solid var(--violet)}
+
+/* ---------- Packages ---------- */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.pkg{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s}
+.pkg:hover{transform:translateY(-4px)}
+.pkg.featured{border:2px solid var(--violet);box-shadow:var(--glow);position:relative}
+.pkg .badge2{align-self:flex-start;background:var(--grad);color:#fff;border-radius:999px;padding:4px 14px;font-size:.78rem;font-weight:800}
+.pkg h3{font-size:1.35rem}
+.pkg p{color:var(--muted)}
+.pkg ul{list-style:none;display:grid;gap:10px}
+.pkg ul li{display:flex;gap:10px;color:#D4D4E0}
+.pkg ul li::before{content:"✓";color:var(--violet2);font-weight:900}
+.pkg .btn{margin-top:auto}
+
+/* ---------- Testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.testi{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:28px}
+.testi .q{font-size:2.2rem;line-height:1;color:var(--violet2);font-weight:900}
+.testi p{margin:8px 0 18px;font-size:1.05rem}
+.testi b{display:block}
+.testi span{color:var(--muted);font-size:.9rem}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:start}
+.social-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700;transition:border-color .25s}
+.pill:hover{border-color:var(--violet)}
+.pill svg{width:18px;height:18px}
+.form{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:28px}
+.form h3{margin-bottom:18px}
+.form label{display:block;font-weight:700;font-size:.9rem;margin-bottom:14px}
+.form input,.form textarea{width:100%;margin-top:6px;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:12px 14px;font-family:inherit;font-size:1rem}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.form textarea{resize:vertical;min-height:120px}
+.form .err{color:#FDA4AF;font-size:.9rem;min-height:1.4em}
+.form .note{color:var(--muted);font-size:.85rem;margin-top:10px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line2);padding-block:48px 32px;background:var(--bg2)}
+.foot-name{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:.9rem}
+.top-link{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--text)}
+
+/* ---------- Floating WhatsApp / lightbox ---------- */
+.wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .3s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:32px;height:32px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb figure{max-width:min(920px,94vw);text-align:center}
+.lb img{max-height:76vh;width:auto;max-width:100%;margin-inline:auto;border-radius:14px;box-shadow:var(--shadow)}
+.lb figcaption{margin-top:14px;color:var(--muted)}
+.lb figcaption b{color:var(--text)}
+.lb-btn{position:absolute;top:18px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.lb-close{inset-inline-end:18px}
+.lb-prev{inset-inline-start:18px;top:50%}
+.lb-next{inset-inline-end:18px;top:50%}
+
+@media (max-width:900px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .featured-grid{grid-template-columns:1fr 1fr}
+  .portrait{max-width:340px}
+}
+@media (max-width:640px){
+  .nav-links{display:none;position:absolute;top:68px;inset-inline:0;background:var(--bg2);flex-direction:column;padding:18px 24px;border-bottom:1px solid var(--line2);gap:16px}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav-cta{display:none}
+  .featured-grid{grid-template-columns:1fr}
+  .counters{grid-template-columns:repeat(3,1fr);gap:8px}
+  .counter{padding:18px 8px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" data-i18n="nav.logo">كرار<b>.</b></a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="nav.about">من أنا</a></li>
+        <li><a href="#services" data-i18n="nav.services">خدماتي</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">أعمالي</a></li>
+        <li><a href="#packages" data-i18n="nav.packages">الباقات</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">تواصل</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <a class="btn btn-grad btn-sm nav-cta" href="https://wa.me/9647711192078" target="_blank" rel="noopener" data-i18n="hero.cta">تواصل معي</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span><span data-i18n="hero.available">متاح للعمل الحر</span></span>
+        <h1><span data-i18n="hero.line1">أنا</span><br><span class="grad" data-i18n="hero.line2">كرار</span></h1>
+        <p class="sub" data-i18n="hero.sub">مصمم سوشيال ميديا ومحترف ذكاء اصطناعي</p>
+        <p class="based" data-i18n="hero.based">بغداد، العراق · مستقل منذ 2023</p>
+        <div class="hero-cta">
+          <a class="btn btn-grad" href="https://wa.me/9647711192078" target="_blank" rel="noopener" data-i18n="hero.cta">تواصل معي</a>
+          <a class="btn btn-ghost" href="#projects" data-i18n="projects.title">أعمالي</a>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="portrait" role="img" aria-label="Portrait of Karrar Saleh">
+        <div class="disc" aria-hidden="true"></div>
+        <div class="ring" aria-hidden="true"></div>
+        <img class="p-disc" src="img/karrar.webp" alt="" aria-hidden="true">
+        <img class="p-top" src="img/karrar.webp" data-i18n-attr="alt:hero.portraitAlt" alt="صورة كرار صالح">
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="sec-head"><span class="sec-label" data-i18n="about.label">من أنا</span><h2 class="display" data-i18n="about.title">التصميم لغة</h2></div>
+        <p class="bio" data-i18n="about.bio"></p>
+        <div class="chips" id="toolChips"></div>
+      </div>
+      <div class="counters reveal" id="counters"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-label" data-i18n="services.label">خدماتي</span><h2 class="display" data-i18n="services.title">ماذا أقدّم</h2><p data-i18n="services.intro"></p></div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-label" data-i18n="projects.label">أعمال مختارة</span><h2 class="display" data-i18n="projects.title">أعمالي</h2></div>
+      <h3 class="reveal" style="margin-bottom:16px">★ <span data-i18n="projects.featured">مختارات</span></h3>
+      <div class="featured-grid" id="featuredGrid"></div>
+      <div class="filters reveal" id="catFilters" role="tablist" aria-label="Categories"></div>
+      <div class="subfilters" id="subFilters" hidden></div>
+      <p class="count-note" id="projCount"></p>
+      <div class="proj-grid" id="projGrid"></div>
+      <p class="count-note" id="projEmpty" hidden></p>
+      <a class="behance-link" id="behanceLink" target="_blank" rel="noopener" data-i18n="projects.behance">شاهد المزيد على Behance</a>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-label" data-i18n="packages.label">الباقات</span><h2 class="display" data-i18n="packages.title">باقات تناسبك</h2><p data-i18n="packages.intro"></p></div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <p class="muted reveal" style="margin-top:20px" data-i18n="packages.priceNote"></p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-label" data-i18n="testimonials.label">آراء العملاء</span><h2 class="display" data-i18n="testimonials.title">آراء العملاء</h2></div>
+      <div class="testi-grid" id="testiGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--bg2)">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="sec-head"><span class="sec-label" data-i18n="contact.label">تواصل</span><h2 class="display" data-i18n="contact.title">خلينا نشتغل سوا</h2><p data-i18n="contact.intro"></p></div>
+        <div class="social-pills" id="socialPills"></div>
+      </div>
+      <form class="form reveal" id="waForm" novalidate>
+        <h3 data-i18n="contact.form.title">رسالة سريعة</h3>
+        <label><span data-i18n="contact.form.name">الاسم</span><input id="fName" type="text" autocomplete="name"></label>
+        <label><span data-i18n="contact.form.email">البريد الإلكتروني</span><input id="fEmail" type="email" autocomplete="email" dir="ltr" style="text-align:left"></label>
+        <label><span data-i18n="contact.form.message">رسالتك</span><textarea id="fMsg"></textarea></label>
+        <p class="err" id="formErr"></p>
+        <button class="btn btn-grad" type="submit" style="width:100%" data-i18n="contact.form.submit">إرسال عبر واتساب</button>
+        <p class="note" data-i18n="contact.form.note"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sec-label" data-i18n="footer.label">إلى اللقاء</div>
+    <div class="foot-name" data-i18n="footer.name">كرار صالح</div>
+    <div class="foot-row">
+      <span><span data-i18n="footer.rights">جميع الحقوق محفوظة.</span> · <span data-i18n="footer.made">صُمّم في بغداد</span> · © 2026</span>
+      <a class="top-link" href="#top" data-i18n="footer.top">للأعلى ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp — explicit href, never JS-dependent -->
+<a class="wa-float" href="https://wa.me/9647711192078" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.4c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.6 2 2.7 2.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .8-.4 1.6-1.1 1.9-.8.4-1.9.4-3.4-.2-2.3-1-4.1-3.1-4.8-4.6-.6-1.3-.4-2.5.2-3.2Z" fill="currentColor"/></svg></a>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project preview">
+  <button class="lb-btn lb-close" id="lbClose" type="button">✕ <span data-i18n="projects.lb.close">إغلاق</span></button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button">‹ <span data-i18n="projects.lb.prev">السابق</span></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button"><span data-i18n="projects.lb.next">التالي</span> ›</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+const CONFIG = {
+  defaultLang: 'ar', // 'ar' | 'en'
+
+  colors: {
+    dark:   '#1C1F4A',
+    light:  '#FFFBF6',
+    purple: '#6C4BFF',
+    pink:   '#FF5C8A',
+    orange: '#FFA24C',
+    lime:   '#2ED3A0',
+    blue:   '#3D8BFF'
+  },
+
+  social: {
+    whatsappNumber: '9647711192078', // used for the button AND the contact form
+    email:     'koksalehbk@gmail.com',
+    instagram: 'https://www.instagram.com/karrar_almindlawy',
+    behance:   'https://www.behance.net/karrarsale726e',
+    pinterest: 'https://www.pinterest.com/karrarsaleh96/'
+  },
+
+  counters: {
+    years:    3,
+    projects: 150, // PLACEHOLDER — your real number of projects
+    clients:  40   // PLACEHOLDER — your real number of clients
+  },
+
+  // Transparent cut-out portrait
+  portrait: { src: 'img/karrar.webp' },
+
+  // 3D STICKERS — leave '' to use the built-in SVG; put a PNG path to replace it.
+  // e.g. lens: 'img/stickers/lens.png'
+  stickers: {
+    lens: '', football: '', plane: '', globe: '', cap: '',
+    ai: '', pen: '', play: '', printer: ''
+  },
+
+  // Second marquee row (src '' = generated placeholder)
+  marqueeTiles: [
+    { src: 'img/works/derby-baghdad.webp', key: 'sports' },
+    { src: 'img/works/cage.webp', key: 'sports' },
+    { src: 'img/works/meme-bell.webp', key: 'sports' },
+    { src: 'img/works/heart.webp', key: 'sports' },
+    { src: 'img/works/karbala.webp', key: 'sports' },
+    { src: 'img/works/moataz.webp', key: 'sports' },
+    { src: 'img/works/gaz-oud.webp', key: 'sports' },
+    { src: 'img/works/were-here.webp', key: 'sports' }
+  ],
+
+  /* PROJECTS ------------------------------------------------------------
+     cat  : 'social' | 'logos' | 'prints' | 'campaigns' | 'motion'
+     sub  : (social only) 'schools' | 'sports' | 'travel'
+     src  : thumbnail image path ('' = generated placeholder)
+     full : optional large image for the lightbox (falls back to src)
+     title/client : string or { ar, en }
+     size : optional bento size 'xl' | 'wide' | 'tall' | '' (auto if omitted)
+     featured : true → shown in the 3 big Featured cards
+     Sports entries are real work; the other categories are still PLACEHOLDERS. */
+  projects: [
+    // — Social Media › Sports — real work for MNBR Shorta (Al-Shorta SC fan page)
+    {"cat": "social", "sub": "sports", "src": "img/works/jalal.webp", "full": "img/works/full/jalal.webp", "title": {"ar": "ترحيب — جلال حسن", "en": "Welcome — Jalal Hassan"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "featured": true},
+    {"cat": "social", "sub": "sports", "src": "img/works/derby-baghdad.webp", "full": "img/works/full/derby-baghdad.webp", "title": {"ar": "ديربي بغداد: الشرطة × الزوراء", "en": "Baghdad Derby: Shorta vs Zawraa"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2026, "featured": true},
+    {"cat": "social", "sub": "sports", "src": "img/works/karbala.webp", "full": "img/works/full/karbala.webp", "title": {"ar": "المباراة القادمة: الشرطة × كربلاء", "en": "Next Match: Shorta vs Karbala"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "featured": true},
+    {"cat": "social", "sub": "sports", "src": "img/works/ali-muhsin.webp", "full": "img/works/full/ali-muhsin.webp", "title": {"ar": "ترحيب — علي محسن", "en": "Welcome — Ali Muhsin"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/gharafa.webp", "full": "img/works/full/gharafa.webp", "title": {"ar": "الشرطة × الغرافة", "en": "Shorta vs Al-Gharafa"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2025},
+    {"cat": "social", "sub": "sports", "src": "img/works/cage.webp", "full": "img/works/full/cage.webp", "title": {"ar": "القفص بانتظاركم: الشرطة × نفط ميسان", "en": "The Cage Awaits: Shorta vs Naft Maysan"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/east-bengal.webp", "full": "img/works/full/east-bengal.webp", "title": {"ar": "المباراة القادمة: ايست بنغال × الشرطة", "en": "Next Match: East Bengal vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2026},
+    {"cat": "social", "sub": "sports", "src": "img/works/meme-bell.webp", "full": "img/works/full/meme-bell.webp", "title": {"ar": "أهلاً بالعودة — مهند علي ميمي", "en": "Welcome Home — Mohanad Ali Meme"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/heart.webp", "full": "img/works/full/heart.webp", "title": {"ar": "حيث ينتمي القلب", "en": "Where the Heart Belongs"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/hacked.webp", "full": "img/works/full/hacked.webp", "title": {"ar": "تم اختراق الدوري العراقي مجدداً", "en": "Iraqi League Hacked Again"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/golan.webp", "full": "img/works/full/golan.webp", "title": {"ar": "المباراة القادمة: الشرطة × الجولان", "en": "Next Match: Shorta vs Golan"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2026},
+    {"cat": "social", "sub": "sports", "src": "img/works/barco.webp", "full": "img/works/full/barco.webp", "title": {"ar": "ترحيب — باركو", "en": "Welcome — Barco"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/faisal.webp", "full": "img/works/full/faisal.webp", "title": {"ar": "شكراً فيصل", "en": "Thank You Faisal"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/talaba-derby.webp", "full": "img/works/full/talaba-derby.webp", "title": {"ar": "الديربي: الشرطة × الطلبة", "en": "The Derby: Shorta vs Al-Talaba"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/irbid-locker.webp", "full": "img/works/full/irbid-locker.webp", "title": {"ar": "يوم المباراة: الشرطة × الحسين اربد", "en": "Match Day: Shorta vs Al-Hussein Irbid"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/gaz-oud.webp", "full": "img/works/full/gaz-oud.webp", "title": {"ar": "المباراة القادمة: الشرطة × غاز الشمال", "en": "Next Match: Shorta vs Gaz Al-Shimal"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/kahraba.webp", "full": "img/works/full/kahraba.webp", "title": {"ar": "الشرطة × الكهرباء", "en": "Shorta vs Al-Kahraba"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2025},
+    {"cat": "social", "sub": "sports", "src": "img/works/moataz.webp", "full": "img/works/full/moataz.webp", "title": {"ar": "معتز زدام", "en": "Moataz Zaddam"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/ayad.webp", "full": "img/works/full/ayad.webp", "title": {"ar": "ترحيب — اياد عبد", "en": "Welcome — Ayad Abd"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/karma-door.webp", "full": "img/works/full/karma-door.webp", "title": {"ar": "يوم المباراة: الشرطة × الكرمة", "en": "Match Day: Shorta vs Karma"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/cup-talaba.webp", "full": "img/works/full/cup-talaba.webp", "title": {"ar": "الكأس: الشرطة × الطلبة", "en": "Cup: Shorta vs Al-Talaba"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/were-here.webp", "full": "img/works/full/were-here.webp", "title": {"ar": "الشرطة كانوا هنا", "en": "Al-Shorta Were Here"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/murtadha.webp", "full": "img/works/full/murtadha.webp", "title": {"ar": "ترحيب — مرتضى حسن", "en": "Welcome — Murtadha Hassan"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/qasim.webp", "full": "img/works/full/qasim.webp", "title": {"ar": "القاسم × الشرطة", "en": "Al-Qasim vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2025},
+    {"cat": "social", "sub": "sports", "src": "img/works/petra.webp", "full": "img/works/full/petra.webp", "title": {"ar": "المباراة القادمة: الشرطة × الحسين اربد", "en": "Next Match: Shorta vs Al-Hussein Irbid"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2026},
+    {"cat": "social", "sub": "sports", "src": "img/works/karma-minaret.webp", "full": "img/works/full/karma-minaret.webp", "title": {"ar": "المباراة القادمة: الشرطة × الكرمة", "en": "Next Match: Shorta vs Karma"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2026},
+    {"cat": "social", "sub": "sports", "src": "img/works/erbil-chess.webp", "full": "img/works/full/erbil-chess.webp", "title": {"ar": "يوم المباراة: الشرطة × أربيل", "en": "Match Day: Shorta vs Erbil"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/mosul.webp", "full": "img/works/full/mosul.webp", "title": {"ar": "المباراة القادمة: الموصل × الشرطة", "en": "Next Match: Mosul vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/hattrick.webp", "full": "img/works/full/hattrick.webp", "title": {"ar": "سوبر هاتريك", "en": "Super Hat-trick"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/nowruz.webp", "full": "img/works/full/nowruz.webp", "title": {"ar": "الشرطة × نوروز", "en": "Shorta vs Nowruz"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2025},
+    {"cat": "social", "sub": "sports", "src": "img/works/mina-boat.webp", "full": "img/works/full/mina-boat.webp", "title": {"ar": "المباراة القادمة: الميناء × الشرطة", "en": "Next Match: Al-Mina vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/najaf.webp", "full": "img/works/full/najaf.webp", "title": {"ar": "يوم المباراة: النجف × الشرطة", "en": "Match Day: Najaf vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/meme-karma.webp", "full": "img/works/full/meme-karma.webp", "title": {"ar": "المباراة القادمة: الشرطة × الكرمة", "en": "Next Match: Shorta vs Karma"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/aggoun.webp", "full": "img/works/full/aggoun.webp", "title": {"ar": "ترحيب — طارق عقون", "en": "Welcome — Tarik Aggoun"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/karkh-skate.webp", "full": "img/works/full/karkh-skate.webp", "title": {"ar": "الشرطة × الكرخ", "en": "Shorta vs Al-Karkh"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}, "year": 2025},
+    {"cat": "social", "sub": "sports", "src": "img/works/tractor.webp", "full": "img/works/full/tractor.webp", "title": {"ar": "الوصول: المباراة القادمة أمام تراكتور", "en": "Arrival: Next Match vs Tractor"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/ahli.webp", "full": "img/works/full/ahli.webp", "title": {"ar": "المباراة القادمة: الشرطة × الأهلي", "en": "Next Match: Shorta vs Al-Ahli"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/gharraf.webp", "full": "img/works/full/gharraf.webp", "title": {"ar": "المباراة القادمة: الغراف × الشرطة", "en": "Next Match: Al-Gharraf vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/diyala.webp", "full": "img/works/full/diyala.webp", "title": {"ar": "الديربي: الجوية × الشرطة", "en": "The Derby: Al-Quwa Al-Jawiya vs Shorta"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    {"cat": "social", "sub": "sports", "src": "img/works/squad.webp", "full": "img/works/full/squad.webp", "title": {"ar": "قائمة فريق الشرطة", "en": "Al-Shorta Squad"}, "client": {"ar": "منبر الشرطة", "en": "MNBR Shorta"}},
+    // — Social Media › Schools —
+    {"cat": "social", "sub": "schools", "src": "img/works/school-day-one.webp", "full": "img/works/full/school-day-one.webp", "title": {"ar": "يوم واحد وتُفتح الأبواب", "en": "One Day Until the Doors Open"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-program.webp", "full": "img/works/full/school-jb-program.webp", "title": {"ar": "برنامج التفوق ٢٠٢٦/٢٠٢٧", "en": "Excellence Program 2026/27"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-teacher-math.webp", "full": "img/works/full/school-teacher-math.webp", "title": {"ar": "الأستاذ مصطفى سلمان — رياضيات", "en": "Mustafa Salman — Math"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-mh-staff.webp", "full": "img/works/full/school-mh-staff.webp", "title": {"ar": "الكادر التدريسي", "en": "Teaching Staff"}, "client": {"ar": "إعدادية المهندس المهنية الأهلية", "en": "Al-Muhandis Vocational School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-prek-door.webp", "full": "img/works/full/school-prek-door.webp", "title": {"ar": "لا قمة إلا وتحتها تمهيد", "en": "Every Peak Starts with Pre-K"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-primary-step.webp", "full": "img/works/full/school-primary-step.webp", "title": {"ar": "أول خطوة للمستقبل", "en": "The First Step to the Future"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-sixth-boys.webp", "full": "img/works/full/school-sixth-boys.webp", "title": {"ar": "العدّ التنازلي للسادس — ابدأها صح", "en": "Grade 12 Countdown — Start It Right"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-intermediate-clock.webp", "full": "img/works/full/school-intermediate-clock.webp", "title": {"ar": "سجّل اليوم لتميّز يدوم", "en": "Enroll Today for Lasting Excellence"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-world.webp", "full": "img/works/full/school-vocational-world.webp", "title": {"ar": "عالمك المهني يبدأ من هنا", "en": "Your Vocational World Starts Here"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-intermediate-dreams.webp", "full": "img/works/full/school-intermediate-dreams.webp", "title": {"ar": "نبدأ درب الأحلام — الأول المتوسط", "en": "Where Dreams Begin — Grade 7"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational.webp", "full": "img/works/full/school-vocational.webp", "title": {"ar": "الإعدادية المهنية — التسجيل مستمر", "en": "Vocational School — Enrollment Open"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-elite-1.webp", "full": "img/works/full/school-jb-elite-1.webp", "title": {"ar": "نخبة كادر برنامج التفوق", "en": "Excellence Program Elite Staff"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-transport.webp", "full": "img/works/full/school-transport.webp", "title": {"ar": "خطوط نقل الإعدادية المهنية", "en": "Vocational School Transport Routes"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-sixth-100.webp", "full": "img/works/full/school-sixth-100.webp", "title": {"ar": "طريقك للـ100 يبدأ من قصر السلام", "en": "Your Road to 100 Starts Here"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-teacher-chem.webp", "full": "img/works/full/school-teacher-chem.webp", "title": {"ar": "الأستاذ حيدر الحيدري — كيمياء", "en": "Haider Al-Haidari — Chemistry"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-french.webp", "full": "img/works/full/school-french.webp", "title": {"ar": "آفاق جديدة — اللغة الفرنسية", "en": "New Horizons — French Language"}, "client": {"ar": "مدارس دار السلام وقصر السلام", "en": "Dar Al-Salam & Qasr Al-Salam Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-honor-1.webp", "full": "img/works/full/school-honor-1.webp", "title": {"ar": "لوحة شرف المتفوقين ١", "en": "Honor Roll — Part 1"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-nursery-unicorn.webp", "full": "img/works/full/school-nursery-unicorn.webp", "title": {"ar": "اختاري راحة طفلك — الحضانة", "en": "Your Child’s Comfort — Nursery"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-fourth-girl.webp", "full": "img/works/full/school-fourth-girl.webp", "title": {"ar": "قصر السلام رفيق الطموح", "en": "Qasr Al-Salam, Partner in Ambition"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-primary-pair.webp", "full": "img/works/full/school-primary-pair.webp", "title": {"ar": "أول الدرب أجمل البدايات", "en": "The Best Beginnings — Grade 1"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-fourth-start.webp", "full": "img/works/full/school-fourth-start.webp", "title": {"ar": "ابدأ صح — الرابع العلمي", "en": "Start Right — Grade 10 Science"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-mh-akram.webp", "full": "img/works/full/school-mh-akram.webp", "title": {"ar": "م.م أكرم فياض — رياضيات", "en": "Akram Fayyadh — Math"}, "client": {"ar": "إعدادية المهندس المهنية الأهلية", "en": "Al-Muhandis Vocational School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-second-1.webp", "full": "img/works/full/school-vocational-second-1.webp", "title": {"ar": "فرصة جديدة — الدور الثاني", "en": "A New Chance — Second Round"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-intermediate.webp", "full": "img/works/full/school-intermediate.webp", "title": {"ar": "مرحلة جديدة تستحق الأفضل", "en": "A New Stage Deserves the Best"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-sixth-girls.webp", "full": "img/works/full/school-sixth-girls.webp", "title": {"ar": "العدّ التنازلي للسادس — ثانوية البنات", "en": "Grade 12 Countdown — Girls’ School"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-teacher-physics.webp", "full": "img/works/full/school-teacher-physics.webp", "title": {"ar": "الأستاذ محمد الساعدي — فيزياء", "en": "Mohammed Al-Saadi — Physics"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-english.webp", "full": "img/works/full/school-jb-english.webp", "title": {"ar": "الأستاذ هارون أحمد — إنكليزي", "en": "Haroon Ahmed — English"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-primary-dreams.webp", "full": "img/works/full/school-primary-dreams.webp", "title": {"ar": "في رحاب السلام تُبنى الأحلام", "en": "Dreams Are Built Here — Grade 1"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-second-3.webp", "full": "img/works/full/school-vocational-second-3.webp", "title": {"ar": "القبول المهني لخريجي الدور الثاني", "en": "Vocational Admission — Second Round"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-mh-dunya.webp", "full": "img/works/full/school-mh-dunya.webp", "title": {"ar": "م. دنيا علي — أساسيات الحاسوب", "en": "Dunya Ali — Computer Basics"}, "client": {"ar": "إعدادية المهندس المهنية الأهلية", "en": "Al-Muhandis Vocational School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-uniform.webp", "full": "img/works/full/school-uniform.webp", "title": {"ar": "توزيع الزي والمناهج الدراسية", "en": "Uniform & Textbook Distribution"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-sixth-call.webp", "full": "img/works/full/school-sixth-call.webp", "title": {"ar": "طريق الأوائل يبدأ بمكالمة واحدة", "en": "The Top Students’ Path Starts with a Call"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-exception.webp", "full": "img/works/full/school-vocational-exception.webp", "title": {"ar": "المهني المسائي — استثناء وزاري", "en": "Evening Vocational — Ministry Exception"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-honor-2.webp", "full": "img/works/full/school-honor-2.webp", "title": {"ar": "لوحة شرف المتفوقين ٢", "en": "Honor Roll — Part 2"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-sixth-vs.webp", "full": "img/works/full/school-sixth-vs.webp", "title": {"ar": "السادس ضدك — بوجه الوزاري", "en": "Grade 12 vs You — Face the Finals"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-elite-2.webp", "full": "img/works/full/school-jb-elite-2.webp", "title": {"ar": "نخبة الكادر — فيزياء وإنكليزي", "en": "Elite Staff — Physics & English"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-prek-today.webp", "full": "img/works/full/school-prek-today.webp", "title": {"ar": "لا تنتظروا الغد، ابدؤوا اليوم", "en": "Don’t Wait for Tomorrow — Start Today"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-teacher-physics-2.webp", "full": "img/works/full/school-teacher-physics-2.webp", "title": {"ar": "الأستاذ حسن عبد الكاظم — فيزياء", "en": "Hassan Abdulkadhim — Physics"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-fourth-boy.webp", "full": "img/works/full/school-fourth-boy.webp", "title": {"ar": "ثقة تكبر كل عام — الرابع العلمي", "en": "Confidence That Grows — Grade 10 Science"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-fourth-hammer.webp", "full": "img/works/full/school-fourth-hammer.webp", "title": {"ar": "سجّل الآن — الرابع العلمي", "en": "Register Now — Grade 10 Science"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-gear.webp", "full": "img/works/full/school-vocational-gear.webp", "title": {"ar": "التميّز صنعة وهنا نتعلم", "en": "Excellence Is a Craft"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-mh-ihsan.webp", "full": "img/works/full/school-mh-ihsan.webp", "title": {"ar": "الأستاذ إحسان حطحوط — رسم", "en": "Ihsan Hathout — Drawing"}, "client": {"ar": "إعدادية المهندس المهنية الأهلية", "en": "Al-Muhandis Vocational School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-intermediate-glory.webp", "full": "img/works/full/school-intermediate-glory.webp", "title": {"ar": "مجد الغد يُبنى اليوم", "en": "Tomorrow’s Glory Is Built Today"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-elite-3.webp", "full": "img/works/full/school-jb-elite-3.webp", "title": {"ar": "نخبة الكادر — رياضيات وكيمياء", "en": "Elite Staff — Math & Chemistry"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-vocational-second-2.webp", "full": "img/works/full/school-vocational-second-2.webp", "title": {"ar": "للمستقبل طريق وللمهارة عنوان", "en": "A Road to the Future"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-nursery-doll.webp", "full": "img/works/full/school-nursery-doll.webp", "title": {"ar": "دفء البداية أساس المستقبل", "en": "A Warm Start Builds the Future"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-teacher-islamic.webp", "full": "img/works/full/school-teacher-islamic.webp", "title": {"ar": "الأستاذ كرار محمود — إسلامية", "en": "Karrar Mahmoud — Islamic Studies"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-elite-4.webp", "full": "img/works/full/school-jb-elite-4.webp", "title": {"ar": "الأستاذة مريم الربيعي — إسلامية", "en": "Maryam Al-Rubaie — Islamic Studies"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    {"cat": "social", "sub": "schools", "src": "img/works/school-jb-chem.webp", "full": "img/works/full/school-jb-chem.webp", "title": {"ar": "الأستاذ مهيمن الذهبي — كيمياء", "en": "Muhaimin Al-Dhahabi — Chemistry"}, "client": {"ar": "ثانوية جوهرة بغداد للبنات", "en": "Jawharat Baghdad Girls’ School"}},
+    // — Social Media › Travel & Tourism —
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-rabi1-flight.webp", "full": "img/works/full/travel-rabi1-flight.webp", "title": {"ar": "رحلات ربيع الأول — طيران VIP", "en": "Rabi al-Awwal Trips — VIP Flights"}, "client": {"ar": "ديار الجواد لتنظيم الرحلات", "en": "Deyar Aljawad Travel"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-arbaeen-1.webp", "full": "img/works/full/travel-arbaeen-1.webp", "title": {"ar": "زيارة الأربعين — قوافل نحو الحسين", "en": "Arbaeen Pilgrimage — Caravans to Hussein"}, "client": {"ar": "وكالة قوافل لتنظيم الرحلات", "en": "Qawafil Travel Agency"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-autumn.webp", "full": "img/works/full/travel-autumn.webp", "title": {"ar": "رحلات نوفمبر وإجازة الخريف", "en": "November & Autumn Break Trips"}, "client": {"ar": "ديار الجواد لتنظيم الرحلات", "en": "Deyar Aljawad Travel"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-rabi1-vip.webp", "full": "img/works/full/travel-rabi1-vip.webp", "title": {"ar": "رحلات ربيع الأول — بر VIP", "en": "Rabi al-Awwal Trips — VIP by Road"}, "client": {"ar": "ديار الجواد لتنظيم الرحلات", "en": "Deyar Aljawad Travel"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-arbaeen-2.webp", "full": "img/works/full/travel-arbaeen-2.webp", "title": {"ar": "زيارة الأربعين واستشهاد النبي", "en": "Arbaeen & the Prophet’s Martyrdom Trips"}, "client": {"ar": "وكالة قوافل لتنظيم الرحلات", "en": "Qawafil Travel Agency"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-rabi2.webp", "full": "img/works/full/travel-rabi2.webp", "title": {"ar": "رحلات ربيع الثاني — عرض فندقين", "en": "Rabi al-Thani Trips — Two-Hotel Offer"}, "client": {"ar": "ديار الجواد لتنظيم الرحلات", "en": "Deyar Aljawad Travel"}, "year": 2026},
+    {"cat": "social", "sub": "travel", "src": "img/works/travel-rabi1-eco.webp", "full": "img/works/full/travel-rabi1-eco.webp", "title": {"ar": "رحلات ربيع الأول — بر اقتصادي", "en": "Rabi al-Awwal Trips — Economy by Road"}, "client": {"ar": "ديار الجواد لتنظيم الرحلات", "en": "Deyar Aljawad Travel"}, "year": 2026},
+    // — Logos —
+    {"cat": "logos", "src": "img/works/logo-karrar.webp", "full": "img/works/full/logo-karrar.webp", "title": {"ar": "شعار كرار", "en": "Karrar Personal Logo"}, "client": {"ar": "هوية شخصية", "en": "Personal brand"}, "bg": "#280642"},
+    {"cat": "logos", "src": "img/works/logo-waad-abbas.webp", "full": "img/works/full/logo-waad-abbas.webp", "title": {"ar": "وعد العباس", "en": "Waad Al-Abbas"}, "client": {"ar": "وعد العباس للسياحة والسفر", "en": "Waad Al-Abbas Travel"}, "bg": "#6e132c"},
+    {"cat": "logos", "src": "img/works/logo-dorina.webp", "full": "img/works/full/logo-dorina.webp", "title": {"ar": "دورينا ستور", "en": "Dorina Store"}, "client": {"ar": "دورينا ستور", "en": "Dorina Store"}, "bg": "#fefefe"},
+    {"cat": "logos", "src": "img/works/logo-alawiya-kufi.webp", "full": "img/works/full/logo-alawiya-kufi.webp", "title": {"ar": "العلوية — كوفي", "en": "Al-Alawiya — Kufic"}, "client": {"ar": "العلوية للسياحة", "en": "Al-Alawiya Travel"}, "bg": "#fcfefd"},
+    {"cat": "logos", "src": "img/works/logo-neroli.webp", "full": "img/works/full/logo-neroli.webp", "title": {"ar": "نيرولي بيور", "en": "Neroli Pure"}, "client": {"ar": "نيرولي بيور", "en": "Neroli Pure"}, "bg": "#386745"},
+    {"cat": "logos", "src": "img/works/logo-argila.webp", "full": "img/works/full/logo-argila.webp", "title": {"ar": "اطلب أركيلة", "en": "Otlob Argila"}, "client": {"ar": "اطلب أركيلة", "en": "Otlob Argila"}, "bg": "#f9f6f1"},
+    {"cat": "logos", "src": "img/works/logo-alawiya-script.webp", "full": "img/works/full/logo-alawiya-script.webp", "title": {"ar": "العلوية — خط عربي", "en": "Al-Alawiya — Calligraphy"}, "client": {"ar": "العلوية للسياحة", "en": "Al-Alawiya Travel"}, "bg": "#ffffff"},
+    // — Prints —
+    {"cat": "prints", "src": "img/works/print-arch.webp", "full": "img/works/full/print-arch.webp", "title": {"ar": "قوس جائزة الطالب الأول", "en": "Top Student Award Arch"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#ffffff"},
+    {"cat": "prints", "src": "img/works/scarf-shorta.webp", "full": "img/works/full/scarf-shorta.webp", "title": {"ar": "وشاح الشرطة", "en": "Al-Shorta Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#37794a"},
+    {"cat": "prints", "src": "img/works/print-brochure-front.webp", "full": "img/works/full/print-brochure-front.webp", "title": {"ar": "بروشر — الوجه الأمامي", "en": "Brochure — Front"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}, "bg": "#18244f"},
+    {"cat": "prints", "src": "img/works/print-qasr-banner.webp", "full": "img/works/full/print-qasr-banner.webp", "title": {"ar": "بنر مدارس قصر السلام", "en": "Qasr Al-Salam Banner"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}, "bg": "#010e6a"},
+    {"cat": "prints", "src": "img/works/print-display-board.webp", "full": "img/works/full/print-display-board.webp", "title": {"ar": "لوحة دفعة أسود الرافدين", "en": "Lions of Mesopotamia Board"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#57522d"},
+    {"cat": "prints", "src": "img/works/print-vocational-poster.webp", "full": "img/works/full/print-vocational-poster.webp", "title": {"ar": "بوستر الإعدادية المهنية", "en": "Vocational School Poster"}, "client": {"ar": "إعدادية قصر السلام المهنية", "en": "Qasr Al-Salam Vocational School"}, "bg": "#dfb257"},
+    {"cat": "prints", "src": "img/works/print-ticket.webp", "full": "img/works/full/print-ticket.webp", "title": {"ar": "تذكرة النجاح", "en": "Success Ticket"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#ffffff"},
+    {"cat": "prints", "src": "img/works/scarf-zawraa.webp", "full": "img/works/full/scarf-zawraa.webp", "title": {"ar": "وشاح الزوراء", "en": "Al-Zawraa Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#ffffff"},
+    {"cat": "prints", "src": "img/works/print-diamond-program.webp", "full": "img/works/full/print-diamond-program.webp", "title": {"ar": "برنامج الصف الماسي", "en": "Diamond Class Program"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#2e6bb1"},
+    {"cat": "prints", "src": "img/works/print-worldcup-ticket.webp", "full": "img/works/full/print-worldcup-ticket.webp", "title": {"ar": "بطاقة حضور نهائي النجاح", "en": "Success Final Ticket"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#80ceff"},
+    {"cat": "prints", "src": "img/works/print-invitation.webp", "full": "img/works/full/print-invitation.webp", "title": {"ar": "دعوة حفل التخرج", "en": "Graduation Invitation"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}, "bg": "#e4ded2"},
+    {"cat": "prints", "src": "img/works/print-rollup-125.webp", "full": "img/works/full/print-rollup-125.webp", "title": {"ar": "رول أب 125 بطلاً", "en": "125 Champions Roll-up"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#2e7de2"},
+    {"cat": "prints", "src": "img/works/print-rollup-2026.webp", "full": "img/works/full/print-rollup-2026.webp", "title": {"ar": "رول أب سنة التخرج 2026", "en": "Graduation 2026 Roll-up"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#debf8d"},
+    {"cat": "prints", "src": "img/works/scarf-talaba.webp", "full": "img/works/full/scarf-talaba.webp", "title": {"ar": "وشاح الطلبة", "en": "Al-Talaba Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#ffffff"},
+    {"cat": "prints", "src": "img/works/print-institution-flyer.webp", "full": "img/works/full/print-institution-flyer.webp", "title": {"ar": "فلاير فروع المؤسسة", "en": "Branches Flyer"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#1c629d"},
+    {"cat": "prints", "src": "img/works/print-dar-ad.webp", "full": "img/works/full/print-dar-ad.webp", "title": {"ar": "إعلان دار السلام", "en": "Dar Al-Salam Ad"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#012ad0"},
+    {"cat": "prints", "src": "img/works/print-certificate-kg.webp", "full": "img/works/full/print-certificate-kg.webp", "title": {"ar": "شهادة تخرج الروضة", "en": "Kindergarten Certificate"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}, "bg": "#64643e"},
+    {"cat": "prints", "src": "img/works/print-kg-banner.webp", "full": "img/works/full/print-kg-banner.webp", "title": {"ar": "بنر تخرج التمهيدي", "en": "Pre-K Graduation Banner"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#eaddbd"},
+    {"cat": "prints", "src": "img/works/print-passport.webp", "full": "img/works/full/print-passport.webp", "title": {"ar": "جواز سفر النجاح", "en": "Success Passport"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#ffffff"},
+    {"cat": "prints", "src": "img/works/scarf-karma.webp", "full": "img/works/full/scarf-karma.webp", "title": {"ar": "وشاح الكرمة", "en": "Al-Karma Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#b96a29"},
+    {"cat": "prints", "src": "img/works/print-brochure-back.webp", "full": "img/works/full/print-brochure-back.webp", "title": {"ar": "بروشر — الأقساط والمزايا", "en": "Brochure — Fees & Features"}, "client": {"ar": "مدارس قصر السلام الأهلية", "en": "Qasr Al-Salam Private Schools"}, "bg": "#18244f"},
+    {"cat": "prints", "src": "img/works/print-rollup-achievement.webp", "full": "img/works/full/print-rollup-achievement.webp", "title": {"ar": "رول أب عام الإنجاز", "en": "Year of Achievement Roll-up"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#2e7de2"},
+    {"cat": "prints", "src": "img/works/print-application.webp", "full": "img/works/full/print-application.webp", "title": {"ar": "استمارة التسجيل", "en": "Application Form"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#1b2854"},
+    {"cat": "prints", "src": "img/works/print-vocational-flyer.webp", "full": "img/works/full/print-vocational-flyer.webp", "title": {"ar": "بشرى لطلبة الثالث المتوسط", "en": "Good News for Grade 9"}, "client": {"ar": "إعدادية قصر السلام المهنية", "en": "Qasr Al-Salam Vocational School"}, "bg": "#000f83"},
+    {"cat": "prints", "src": "img/works/print-mixzone.webp", "full": "img/works/full/print-mixzone.webp", "title": {"ar": "خلفية مكس زون", "en": "Mix Zone Backdrop"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#cabaa2"},
+    {"cat": "prints", "src": "img/works/scarf-mina.webp", "full": "img/works/full/scarf-mina.webp", "title": {"ar": "وشاح الميناء", "en": "Al-Minaa Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#0097ca"},
+    {"cat": "prints", "src": "img/works/print-report-card.webp", "full": "img/works/full/print-report-card.webp", "title": {"ar": "شهادة السادس الابتدائي", "en": "Grade 6 Report Card"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#f5f1e1"},
+    {"cat": "prints", "src": "img/works/print-rollup-2026-cream.webp", "full": "img/works/full/print-rollup-2026-cream.webp", "title": {"ar": "رول أب 2026 — نسخة كريمية", "en": "Graduation 2026 Roll-up — Cream"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#f5f6f1"},
+    {"cat": "prints", "src": "img/works/print-rollup-dar.webp", "full": "img/works/full/print-rollup-dar.webp", "title": {"ar": "رول أب دار السلام", "en": "Dar Al-Salam Roll-up"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#d4b587"},
+    {"cat": "prints", "src": "img/works/print-register-form.webp", "full": "img/works/full/print-register-form.webp", "title": {"ar": "استمارة سجل القيد", "en": "Student Record Form"}, "client": {"ar": "مؤسسة دار السلام التعليمية", "en": "Dar Al-Salam Educational Foundation"}, "bg": "#1b2854"},
+    {"cat": "prints", "src": "img/works/scarf-jawiya.webp", "full": "img/works/full/scarf-jawiya.webp", "title": {"ar": "وشاح الجوية", "en": "Al-Quwa Al-Jawiya Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#2960ad"},
+    {"cat": "prints", "src": "img/works/print-diamond-results.webp", "full": "img/works/full/print-diamond-results.webp", "title": {"ar": "نتائج الصف الماسي", "en": "Diamond Class Results"}, "client": {"ar": "مدارس دار السلام الأهلية", "en": "Dar Al-Salam Private Schools"}, "bg": "#4681c2"},
+    {"cat": "prints", "src": "img/works/scarf-safana.webp", "full": "img/works/full/scarf-safana.webp", "title": {"ar": "وشاح ألتراس سفانة", "en": "Ultras Safana Scarf"}, "client": {"ar": "وشاحات أندية الدوري العراقي", "en": "Iraqi League club scarves"}, "bg": "#0081c8"},
+    // — Campaigns —
+    {"cat": "campaigns", "src": "img/works/camp-ur-heritage.webp", "full": "img/works/full/camp-ur-heritage.webp", "title": {"ar": "جمالٌ يُروى من عمق التاريخ", "en": "Beauty Told from Deep History"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": "xl"},
+    {"cat": "campaigns", "src": "img/works/camp-ur-mesopotamia.webp", "full": "img/works/full/camp-ur-mesopotamia.webp", "title": {"ar": "من أرض الرافدين تُولد الفخامة", "en": "Luxury Born in Mesopotamia"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-ur-gift.webp", "full": "img/works/full/camp-ur-gift.webp", "title": {"ar": "هديةٌ تليق بمن تستحق", "en": "A Gift Worthy of Her"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-ur-mirror.webp", "full": "img/works/full/camp-ur-mirror.webp", "title": {"ar": "لحظة صفاء قبل كل رحلة", "en": "A Clear Moment Before Every Trip"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-ur-proud.webp", "full": "img/works/full/camp-ur-proud.webp", "title": {"ar": "فخامةٌ شامخة كالحضارة", "en": "Luxury as Proud as Civilization"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-ur-glow.webp", "full": "img/works/full/camp-ur-glow.webp", "title": {"ar": "إشراقةٌ تحيط بكِ", "en": "Radiance All Around You"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": "wide"},
+    {"cat": "campaigns", "src": "img/works/camp-ur-travel.webp", "full": "img/works/full/camp-ur-travel.webp", "title": {"ar": "رفيقة إشراقتك أينما ارتحلتِ", "en": "Your Glow, Wherever You Go"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-ur-essence.webp", "full": "img/works/full/camp-ur-essence.webp", "title": {"ar": "جوهر الجمال", "en": "The Essence of Beauty"}, "client": {"ar": "UR — الوردة الرافدينية", "en": "UR — Mesopotamian Rose"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-iti-work.webp", "full": "img/works/full/camp-iti-work.webp", "title": {"ar": "اشتغل للعالم", "en": "Work for the World"}, "client": {"ar": "ITI — من هنا للعالم", "en": "ITI — From Here to the World"}, "size": "xl"},
+    {"cat": "campaigns", "src": "img/works/camp-iti-develop.webp", "full": "img/works/full/camp-iti-develop.webp", "title": {"ar": "طوّر اللي حواليك", "en": "Develop Your Surroundings"}, "client": {"ar": "ITI — من هنا للعالم", "en": "ITI — From Here to the World"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-iti-learn.webp", "full": "img/works/full/camp-iti-learn.webp", "title": {"ar": "تعلّم من مكانك", "en": "Learn from Where You Are"}, "client": {"ar": "ITI — من هنا للعالم", "en": "ITI — From Here to the World"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-iti-create.webp", "full": "img/works/full/camp-iti-create.webp", "title": {"ar": "ابدعي من مكانك", "en": "Create from Where You Are"}, "client": {"ar": "ITI — من هنا للعالم", "en": "ITI — From Here to the World"}, "size": ""},
+    {"cat": "campaigns", "src": "img/works/camp-iti-rooftop.webp", "full": "img/works/full/camp-iti-rooftop.webp", "title": {"ar": "شركات العالم من سطوح بيتك", "en": "Global Companies from Your Rooftop"}, "client": {"ar": "ITI — من هنا للعالم", "en": "ITI — From Here to the World"}, "size": ""},
+    // — Motion & AI —
+    { cat:'motion', src:'', title:{ en:'Logo Animation', ar:'تحريك شعار' }, year:2025 },
+    { cat:'motion', src:'', title:{ en:'AI Product Shots', ar:'صور منتجات بالذكاء الاصطناعي' }, year:2025 },
+    { cat:'motion', src:'', title:{ en:'Animated Reel', ar:'ريل متحرك' }, year:2024 },
+    { cat:'motion', src:'', title:{ en:'AI Travel Scenes', ar:'مشاهد سفر بالذكاء الاصطناعي' }, year:2024 },
+    { cat:'motion', src:'', title:{ en:'Kinetic Typography', ar:'تايبوغرافي متحرك' }, year:2023 }
+  ],
+
+  /* TRANSLATIONS — every text on the page lives here ------------------- */
+  translations: {
+    ar: {
+      meta: {
+        title: 'كرار صالح | مصمم سوشيال ميديا ومحترف ذكاء اصطناعي',
+        description: 'معرض أعمال كرار صالح، مصمم سوشيال ميديا ومحترف ذكاء اصطناعي من بغداد: تصاميم سوشيال ميديا، شعارات، مطبوعات، حملات إعلانية وموشن جرافيك.'
+      },
+      nav: { skip:'تخطَّ إلى المحتوى', logo:'كرار', about:'من أنا', services:'خدماتي', projects:'أعمالي', packages:'الباقات', contact:'تواصل', menu:'فتح القائمة', langLabel:'تبديل اللغة إلى الإنجليزية', home:'كرار صالح — الرئيسية' },
+      hero: {
+        label:'معرض الأعمال', available:'متاح للعمل الحر',
+        line1:'أنا', line2:'كرار',
+        sub:'مصمم سوشيال ميديا ومحترف ذكاء اصطناعي',
+        based:'بغداد، العراق · مستقل منذ 2023',
+        cta:'تواصل معي', portraitAlt:'صورة كرار صالح', portraitPh:'ضع صورتك المفرّغة هنا', scroll:'مرّر'
+      },
+      marquee: { tileAlt:'معاينة مشروع' },
+      about: {
+        label:'من أنا', title:'التصميم لغة',
+        bio:'أنا كرار صالح، مصمم جرافيك من العراق. أرى التصميم لغةً تعبّر عن الأفكار بإحساسٍ وجمال، ومن خلال أعمالي أسعى لصناعة بصريات تجمع بين الجمال والبساطة والتأثير.',
+        counters:{ years:'سنوات خبرة', projects:'مشروع منجز', clients:'عميل' },
+        langsLabel:'اللغات', langs:'العربية · الإنجليزية · الكردية',
+        toolsLabel:'الأدوات', tools:['فوتوشوب','الذكاء الاصطناعي','موشن جرافيك']
+      },
+      services: {
+        label:'خدماتي', title:'ماذا أقدّم',
+        intro:'خمس طرق أساعد بها العلامات التجارية لتظهر بشكل احترافي وتلفت الأنظار على الإنترنت.',
+        items:[
+          { title:'تصميم السوشيال ميديا', desc:'منشورات وستوريات وأغلفة متناسقة تبني حضوراً قوياً لعلامتك وترفع التفاعل.' },
+          { title:'الشعارات والهوية البصرية', desc:'شعارات مدروسة وأنظمة هوية متكاملة من الألوان إلى الخطوط تعبّر عن شخصية مشروعك.' },
+          { title:'المطبوعات', desc:'بروشورات وبوسترات وبطاقات ورول أب جاهزة للطباعة بدقة عالية وألوان مضبوطة.' },
+          { title:'الحملات الإعلانية', desc:'تصاميم حملات متكاملة عبر المنصات، مبنية على هدف واضح ورسالة مؤثرة.' },
+          { title:'موشن جرافيك ومحتوى بالذكاء الاصطناعي', desc:'فيديوهات قصيرة متحركة وصور مولّدة بالذكاء الاصطناعي تمنح محتواك حركة وتميّزاً.' }
+        ]
+      },
+      projects: {
+        label:'أعمال مختارة', title:'أعمالي',
+        featured:'مختارات', designs:'تصاميم', featuredTag:'مميّز',
+        tabsLabel:'تصنيفات الأعمال', subsLabel:'تصنيفات السوشيال ميديا',
+        tabs:{ social:'سوشيال ميديا', logos:'شعارات', prints:'مطبوعات', campaigns:'حملات', motion:'موشن وذكاء اصطناعي' },
+        subs:{ schools:'مدارس', sports:'رياضة', travel:'سياحة وسفر' },
+        view:'عرض', behance:'شاهد المزيد على Behance', empty:'أعمال جديدة قريباً.',
+        lb:{ close:'إغلاق', prev:'السابق', next:'التالي', dialog:'معاينة المشروع' }
+      },
+      testimonials: {
+        label:'آراء العملاء', title:'آراء العملاء', emoji:'💬',
+        // PLACEHOLDER — sample reviews, replace with real client reviews
+        items:[
+          { quote:'فهم كرار هوية مدرستنا من أول طلب. صارت صفحاتنا أكثر احترافية وتناسقاً.', name:'', role:'إدارة مدرسة' },
+          { quote:'تسليم سريع وأفكار إبداعية وتصاميم تعكس حماس فريقنا.', name:'', role:'نادٍ رياضي' },
+          { quote:'تصاميم عروض السفر رفعت التفاعل على صفحتنا. أنصح بالتعامل معه.', name:'', role:'شركة سياحة وسفر' }
+        ]
+      },
+      packages: {
+        label:'الباقات', title:'باقات تناسبك', intro:'اختر الباقة المناسبة لمشروعك، أو راسلني واتساب وأجهز لك عرض سعر خاص.',
+        priceNote:'الأسعار حسب الطلب — راسلني واتساب وأعطيك عرض سعر خلال يوم عمل واحد.',
+        cta:'اطلب الباقة',
+        items:[
+          { title:'سوشيال ميديا شهرية', tag:'', desc:'حضور يومي متناسق لصفحاتك.', features:['12 تصميم منشور','ستوريات أسبوعية','جدولة ونشر','تقرير شهري مبسط'] },
+          { title:'هوية وشعار', tag:'', desc:'شعار وهوية كاملة لمشروعك.', features:['تصميم شعار','ألوان وخطوط','ملفات جاهزة للطباعة والويب','دليل استخدام الهوية'] },
+          { title:'حملات وإعلانات', tag:'الأكثر طلباً', desc:'حملة متكاملة تصل لجمهورك.', features:['تصاميم حملة متكاملة','موشن قصير','صور بالذكاء الاصطناعي','متابعة وتحسين'] }
+        ]
+      },
+      contact: {
+        label:'تواصل', title:'خلينا نشتغل سوا',
+        intro:'عندك فكرة أو مشروع؟ راسلني وخلّينا نحوّلها لتصميم يوقف التمرير.',
+        socials:{ whatsapp:'واتساب', email:'البريد الإلكتروني', instagram:'إنستغرام', behance:'بيهانس', pinterest:'بنترست' },
+        form:{
+          title:'رسالة سريعة', name:'الاسم', email:'البريد الإلكتروني', message:'رسالتك',
+          submit:'إرسال عبر واتساب', note:'سيُفتح واتساب ورسالتك جاهزة للإرسال.', error:'يرجى تعبئة جميع الحقول بشكل صحيح.',
+          waHello:'مرحباً كرار! 👋', waName:'الاسم', waEmail:'البريد', waMsg:'الرسالة'
+        }
+      },
+      footer: { label:'إلى اللقاء', name:'كرار صالح', rights:'جميع الحقوق محفوظة.', made:'صُمّم في بغداد', top:'للأعلى' }
+    },
+
+    en: {
+      meta: {
+        title: 'Karrar Saleh — Social Media Designer & AI Specialist',
+        description: 'Portfolio of Karrar Saleh, a Baghdad-based social media designer and AI specialist: social media, logos, prints, ad campaigns and motion graphics.'
+      },
+      nav: { skip:'Skip to content', logo:'KARRAR', about:'About', services:'Services', projects:'Projects', packages:'Packages', contact:'Contact', menu:'Open menu', langLabel:'Switch language to Arabic', home:'Karrar Saleh — home' },
+      hero: {
+        label:'Portfolio', available:'Available for freelance',
+        line1:"HI, I'M", line2:'KARRAR',
+        sub:'Social media designer & AI specialist',
+        based:'Baghdad, Iraq · Freelancer since 2023',
+        cta:'Contact me', portraitAlt:'Portrait of Karrar Saleh', portraitPh:'Drop your cut-out PNG here', scroll:'Scroll'
+      },
+      marquee: { tileAlt:'Project preview' },
+      about: {
+        label:'About', title:'Design is a language',
+        bio:"I'm Karrar Saleh, a graphic designer from Iraq. I see design as a language that expresses ideas with emotion and beauty, and through my work I strive to create visuals that blend beauty, simplicity, and impact.",
+        counters:{ years:'Years experience', projects:'Projects delivered', clients:'Clients' },
+        langsLabel:'Languages', langs:'Arabic · English · Kurdish',
+        toolsLabel:'Tools', tools:['Photoshop','AI','Motion Graphics']
+      },
+      services: {
+        label:'Services', title:'What I do',
+        intro:'Five ways I help brands look sharp, speak clearly and get noticed online.',
+        items:[
+          { title:'Social Media Design', desc:'Consistent posts, stories and covers that build a strong brand presence and lift engagement.' },
+          { title:'Logos & Brand Identity', desc:'Thoughtful logos and complete identity systems — color, type and rules that express who you are.' },
+          { title:'Prints', desc:'Brochures, posters, cards and roll-ups delivered print-ready with accurate color and sharp detail.' },
+          { title:'Ad Campaigns', desc:'End-to-end campaign visuals across platforms, built around a clear goal and a message that sticks.' },
+          { title:'Motion Graphics & AI Content', desc:'Short animated pieces and AI-generated visuals that give your content motion and an unmistakable edge.' }
+        ]
+      },
+      projects: {
+        label:'Selected work', title:'Projects',
+        featured:'Featured', designs:'designs', featuredTag:'Featured',
+        tabsLabel:'Project categories', subsLabel:'Social media categories',
+        tabs:{ social:'Social Media', logos:'Logos', prints:'Prints', campaigns:'Campaigns', motion:'Motion & AI' },
+        subs:{ schools:'Schools', sports:'Sports', travel:'Travel & Tourism' },
+        view:'View', behance:'See more on Behance', empty:'New projects coming soon.',
+        lb:{ close:'Close', prev:'Previous', next:'Next', dialog:'Project preview' }
+      },
+      testimonials: {
+        label:'Testimonials', title:'What clients are saying', emoji:'💬',
+        // PLACEHOLDER — sample reviews, replace with real client reviews
+        items:[
+          { quote:"Karrar understood our school's identity from the first brief. Our social media looks professional and consistent now.", name:'', role:'School Administration' },
+          { quote:'Fast delivery, creative ideas, and designs that match the energy of our team.', name:'', role:'Sports Club' },
+          { quote:'His travel offer designs increased engagement on our page. Highly recommended.', name:'', role:'Travel Agency' }
+        ]
+      },
+      packages: {
+        label:'Packages', title:'Packages for you', intro:'Pick the package that fits your project, or message me on WhatsApp for a custom quote.',
+        priceNote:'Prices on request — message me on WhatsApp and I will send you a quote within one working day.',
+        cta:'Order this package',
+        items:[
+          { title:'Monthly Social Media', tag:'', desc:'A consistent daily presence for your pages.', features:['12 post designs','Weekly stories','Scheduling and publishing','Simple monthly report'] },
+          { title:'Logo & Identity', tag:'', desc:'A complete logo and identity for your project.', features:['Logo design','Colors and fonts','Print and web ready files','Identity usage guide'] },
+          { title:'Campaigns & Ads', tag:'Most requested', desc:'A complete campaign that reaches your audience.', features:['Full campaign visuals','Short motion video','AI-generated images','Follow-up and improvement'] }
+        ]
+      },
+      contact: {
+        label:'Contact', title:"Let's get in touch",
+        intro:"Got an idea or a project? Message me and let's turn it into something people stop scrolling for.",
+        socials:{ whatsapp:'WhatsApp', email:'Email', instagram:'Instagram', behance:'Behance', pinterest:'Pinterest' },
+        form:{
+          title:'Quick message', name:'Your name', email:'Your email', message:'Your message',
+          submit:'Send via WhatsApp', note:'Opens WhatsApp with your message ready to send.', error:'Please fill in all fields correctly.',
+          waHello:'Hi Karrar! 👋', waName:'Name', waEmail:'Email', waMsg:'Message'
+        }
+      },
+      footer: { label:'See you soon', name:'Karrar Saleh', rights:'All rights reserved.', made:'Designed in Baghdad', top:'Back to top' }
+    }
+  }
+};
+/* ======================= END OF CONFIG ======================= */
+</script>
+<script>
+(function(){
+'use strict';
+var C = CONFIG;
+var root = document.documentElement;
+var $ = function(s, c){ return (c||document).querySelector(s); };
+var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+var lang = localStorage.getItem('karrar-v2-lang') || C.defaultLang || 'ar';
+var state = { cat:'all', sub:'all', lbList:[], lbIndex:0 };
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function L(v){ if(!v) return ''; if(typeof v==='string') return v; return v[lang] || v.ar || v.en || ''; }
+function t(path){
+  var cur = C.translations[lang] || C.translations.ar, parts = path.split('.');
+  for(var i=0;i<parts.length;i++){ cur = cur && cur[parts[i]]; }
+  if(cur==null){ cur = C.translations.ar; for(var j=0;j<parts.length;j++){ cur = cur && cur[parts[j]]; } }
+  return cur==null ? '' : cur;
+}
+function waLink(text){ return 'https://wa.me/' + C.social.whatsappNumber + (text ? '?text=' + encodeURIComponent(text) : ''); }
+
+function renderHeroStats(){
+  var c = C.counters, labels = t('about.counters');
+  $('#heroStats').innerHTML =
+    '<div><b>+'+c.years+'</b><span>'+esc(labels.years)+'</span></div>'+
+    '<div><b>+'+c.projects+'</b><span>'+esc(labels.projects)+'</span></div>'+
+    '<div><b>+'+c.clients+'</b><span>'+esc(labels.clients)+'</span></div>';
+}
+function renderMarquee(){
+  var words = t('services.items').map(function(s){ return s.title; });
+  var half = words.map(function(w){ return '<span>'+esc(w)+'<i>✦</i></span>'; }).join('');
+  $('#marqueeTrack').innerHTML = half + half + half + half;
+}
+function renderAbout(){
+  var chips = '<span class="chip">'+esc(t('about.langsLabel'))+': '+esc(t('about.langs'))+'</span>' +
+    t('about.tools').map(function(x){ return '<span class="chip">'+esc(x)+'</span>'; }).join('');
+  $('#toolChips').innerHTML = chips;
+  var c = C.counters, labels = t('about.counters');
+  $('#counters').innerHTML =
+    '<div class="counter"><b>+'+c.years+'</b><span>'+esc(labels.years)+'</span></div>'+
+    '<div class="counter"><b>+'+c.projects+'</b><span>'+esc(labels.projects)+'</span></div>'+
+    '<div class="counter"><b>+'+c.clients+'</b><span>'+esc(labels.clients)+'</span></div>';
+}
+function renderServices(){
+  $('#svcGrid').innerHTML = t('services.items').map(function(s, i){
+    return '<article class="svc reveal in"><div class="num">0'+(i+1)+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p></article>';
+  }).join('');
+}
+function projThumb(p){
+  if(p.src) return '<img src="'+esc(p.src)+'" alt="'+esc(L(p.title))+'" loading="lazy">';
+  return '<div class="ph">'+esc(L(p.title))+'</div>';
+}
+function cardHtml(p, i){
+  var tag = p.featured ? '<span class="tag">'+esc(t('projects.featuredTag'))+'</span>' : '';
+  var meta = [L(p.client), p.year].filter(Boolean).join(' · ');
+  return '<article class="card" data-i="'+i+'" tabindex="0">'+
+    '<div class="thumb">'+projThumb(p)+'</div>'+
+    '<div class="card-body">'+tag+'<h3>'+esc(L(p.title))+'</h3><p>'+esc(meta)+'</p></div></article>';
+}
+function filteredProjects(){
+  return C.projects.filter(function(p){
+    if(state.cat!=='all' && p.cat!==state.cat) return false;
+    if(state.cat==='social' && state.sub!=='all' && p.sub!==state.sub) return false;
+    return true;
+  });
+}
+function renderProjects(){
+  var tabs = t('projects.tabs');
+  var cats = ['all','social','logos','prints','campaigns','motion'];
+  var allLabel = lang==='ar' ? 'الكل' : 'All';
+  $('#catFilters').innerHTML = cats.map(function(c){
+    var label = c==='all' ? allLabel : tabs[c];
+    return '<button class="fbtn'+(state.cat===c?' active':'')+'" type="button" data-cat="'+c+'">'+esc(label)+'</button>';
+  }).join('');
+  var subBox = $('#subFilters');
+  if(state.cat==='social'){
+    var subs = t('projects.subs');
+    subBox.hidden = false;
+    subBox.innerHTML = '<button class="fbtn'+(state.sub==='all'?' active':'')+'" type="button" data-sub="all">'+esc(allLabel)+'</button>' +
+      ['sports','schools','travel'].map(function(s){
+        return '<button class="fbtn'+(state.sub===s?' active':'')+'" type="button" data-sub="'+s+'">'+esc(subs[s])+'</button>';
+      }).join('');
+  } else { subBox.hidden = true; subBox.innerHTML=''; }
+  var featured = C.projects.filter(function(p){ return p.featured; });
+  $('#featuredGrid').innerHTML = featured.map(function(p){
+    return cardHtml(p, C.projects.indexOf(p));
+  }).join('');
+  var list = filteredProjects();
+  $('#projGrid').innerHTML = list.map(function(p){ return cardHtml(p, C.projects.indexOf(p)); }).join('');
+  $('#projCount').textContent = list.length + ' ' + t('projects.designs');
+  $('#projEmpty').hidden = list.length>0;
+  if(!list.length) $('#projEmpty').textContent = t('projects.empty');
+  $('#behanceLink').href = C.social.behance;
+  $$('#projGrid .card, #featuredGrid .card').forEach(function(card){
+    card.addEventListener('click', function(){ openLb(Number(card.dataset.i)); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter') openLb(Number(card.dataset.i)); });
+  });
+}
+function renderPackages(){
+  $('#pkgGrid').innerHTML = t('packages.items').map(function(p){
+    var msg = (lang==='ar' ? 'مرحباً كرار! أريد باقة: ' : 'Hi Karrar! I want the package: ') + p.title;
+    return '<article class="pkg'+(p.tag?' featured':'')+'">'+
+      (p.tag ? '<span class="badge2">'+esc(p.tag)+'</span>' : '')+
+      '<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+
+      '<ul>'+p.features.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>'+
+      '<a class="btn btn-grad" href="'+waLink(msg)+'" target="_blank" rel="noopener">'+esc(t('packages.cta'))+'</a></article>';
+  }).join('');
+}
+function renderTestimonials(){
+  $('#testiGrid').innerHTML = t('testimonials.items').map(function(x){
+    return '<article class="testi"><div class="q">“</div><p>'+esc(x.quote)+'</p><b>'+esc(x.name||'')+'</b><span>'+esc(x.role)+'</span></article>';
+  }).join('');
+}
+function renderSocials(){
+  var labels = t('contact.socials');
+  var hrefs = { whatsapp: waLink(), email:'mailto:'+C.social.email, instagram:C.social.instagram, behance:C.social.behance, pinterest:C.social.pinterest };
+  $('#socialPills').innerHTML = Object.keys(hrefs).map(function(k){
+    return '<a class="pill" href="'+esc(hrefs[k])+'" target="_blank" rel="noopener">'+esc(labels[k]||k)+'</a>';
+  }).join('');
+}
+
+/* Lightbox */
+function openLb(globalIndex){
+  state.lbList = filteredProjects().map(function(p){ return C.projects.indexOf(p); });
+  var pos = state.lbList.indexOf(globalIndex);
+  if(pos===-1){ state.lbList=[globalIndex]; pos=0; }
+  state.lbIndex = pos;
+  showLb();
+  $('#lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function showLb(){
+  var p = C.projects[state.lbList[state.lbIndex]];
+  var src = p.full || p.src;
+  var img = $('#lbImg');
+  if(src){ img.src = src; img.style.display=''; img.alt = L(p.title); }
+  else { img.style.display='none'; }
+  $('#lbCap').innerHTML = '<b>'+esc(L(p.title))+'</b> — ' + esc([L(p.client), p.year].filter(Boolean).join(' · '));
+}
+function closeLb(){ $('#lb').classList.remove('open'); document.body.style.overflow=''; }
+function stepLb(d){
+  var n = state.lbList.length; if(!n) return;
+  state.lbIndex = (state.lbIndex + d + n) % n; showLb();
+}
+$('#lbClose').addEventListener('click', closeLb);
+$('#lbPrev').addEventListener('click', function(){ stepLb(-1); });
+$('#lbNext').addEventListener('click', function(){ stepLb(1); });
+$('#lb').addEventListener('click', function(e){ if(e.target.id==='lb') closeLb(); });
+document.addEventListener('keydown', function(e){
+  if(!$('#lb').classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  if(e.key==='ArrowLeft') stepLb(lang==='ar' ? 1 : -1);
+  if(e.key==='ArrowRight') stepLb(lang==='ar' ? -1 : 1);
+});
+
+/* Contact form -> WhatsApp */
+$('#waForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = $('#fName').value.trim(), email = $('#fEmail').value.trim(), msg = $('#fMsg').value.trim();
+  var err = $('#formErr');
+  if(!name || !email || !msg || email.indexOf('@')===-1){ err.textContent = t('contact.form.error'); return; }
+  err.textContent = '';
+  var f = t('contact.form');
+  var text = f.waHello + '\n\n' + f.waName + ': ' + name + '\n' + f.waEmail + ': ' + email + '\n' + f.waMsg + ': ' + msg;
+  window.open(waLink(text), '_blank');
+});
+
+/* Filters */
+document.addEventListener('click', function(e){
+  var c = e.target.closest('[data-cat]');
+  if(c){ state.cat = c.dataset.cat; state.sub='all'; renderProjects(); return; }
+  var s = e.target.closest('[data-sub]');
+  if(s){ state.sub = s.dataset.sub; renderProjects(); }
+});
+
+/* Language */
+function applyLang(l){
+  lang = l;
+  localStorage.setItem('karrar-v2-lang', l);
+  root.lang = l;
+  root.dir = l==='ar' ? 'rtl' : 'ltr';
+  document.title = t('meta.title');
+  $('#langBtn').textContent = l==='ar' ? 'EN' : 'AR';
+  $('#langBtn').setAttribute('aria-label', t('nav.langLabel'));
+  $$('[data-i18n]').forEach(function(el){ el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-attr]').forEach(function(el){
+    el.dataset.i18nAttr.split(',').forEach(function(pair){
+      var kv = pair.split(':'); el.setAttribute(kv[0].trim(), t(kv[1].trim()));
+    });
+  });
+  renderHeroStats(); renderMarquee(); renderAbout(); renderServices();
+  renderProjects(); renderPackages(); renderTestimonials(); renderSocials();
+  observeReveals();
+}
+$('#langBtn').addEventListener('click', function(){ applyLang(lang==='ar' ? 'en' : 'ar'); });
+$('#burger').addEventListener('click', function(){ $('#navLinks').classList.toggle('open'); });
+$$('#navLinks a').forEach(function(a){ a.addEventListener('click', function(){ $('#navLinks').classList.remove('open'); }); });
+
+/* Reveal on scroll */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold:.12 });
+function observeReveals(){ $$('.reveal:not(.in)').forEach(function(el){ io.observe(el); }); }
+
+applyLang(lang);
+})();
+</script>
+</body>
+</html>
