@@ -266,7 +266,7 @@ const CONFIG = {
         title: 'كرار صالح | مصمم سوشيال ميديا ومحترف ذكاء اصطناعي',
         description: 'معرض أعمال كرار صالح، مصمم سوشيال ميديا ومحترف ذكاء اصطناعي من بغداد: تصاميم سوشيال ميديا، شعارات، مطبوعات، حملات إعلانية وموشن جرافيك.'
       },
-      nav: { skip:'تخطَّ إلى المحتوى', logo:'كرار', about:'من أنا', services:'خدماتي', projects:'أعمالي', contact:'تواصل', menu:'فتح القائمة', langLabel:'تبديل اللغة إلى الإنجليزية', home:'كرار صالح — الرئيسية' },
+      nav: { skip:'تخطَّ إلى المحتوى', logo:'كرار', about:'من أنا', services:'خدماتي', projects:'أعمالي', packages:'الباقات', contact:'تواصل', menu:'فتح القائمة', langLabel:'تبديل اللغة إلى الإنجليزية', home:'كرار صالح — الرئيسية' },
       hero: {
         label:'معرض الأعمال', available:'متاح للعمل الحر',
         line1:'أنا', line2:'كرار',
@@ -311,6 +311,16 @@ const CONFIG = {
           { quote:'تصاميم عروض السفر رفعت التفاعل على صفحتنا. أنصح بالتعامل معه.', name:'', role:'شركة سياحة وسفر' }
         ]
       },
+      packages: {
+        label:'الباقات', title:'باقات تناسبك', intro:'اختر الباقة المناسبة لمشروعك، أو راسلني واتساب وأجهز لك عرض سعر خاص.',
+        priceNote:'الأسعار حسب الطلب — راسلني واتساب وأعطيك عرض سعر خلال يوم عمل واحد.',
+        cta:'اطلب الباقة',
+        items:[
+          { title:'سوشيال ميديا شهرية', tag:'', desc:'حضور يومي متناسق لصفحاتك.', features:['12 تصميم منشور','ستوريات أسبوعية','جدولة ونشر','تقرير شهري مبسط'] },
+          { title:'هوية وشعار', tag:'', desc:'شعار وهوية كاملة لمشروعك.', features:['تصميم شعار','ألوان وخطوط','ملفات جاهزة للطباعة والويب','دليل استخدام الهوية'] },
+          { title:'حملات وإعلانات', tag:'الأكثر طلباً', desc:'حملة متكاملة تصل لجمهورك.', features:['تصاميم حملة متكاملة','موشن قصير','صور بالذكاء الاصطناعي','متابعة وتحسين'] }
+        ]
+      },
       contact: {
         label:'تواصل', title:'خلينا نشتغل سوا',
         intro:'عندك فكرة أو مشروع؟ راسلني وخلّينا نحوّلها لتصميم يوقف التمرير.',
@@ -329,7 +339,7 @@ const CONFIG = {
         title: 'Karrar Saleh — Social Media Designer & AI Specialist',
         description: 'Portfolio of Karrar Saleh, a Baghdad-based social media designer and AI specialist: social media, logos, prints, ad campaigns and motion graphics.'
       },
-      nav: { skip:'Skip to content', logo:'KARRAR', about:'About', services:'Services', projects:'Projects', contact:'Contact', menu:'Open menu', langLabel:'Switch language to Arabic', home:'Karrar Saleh — home' },
+      nav: { skip:'Skip to content', logo:'KARRAR', about:'About', services:'Services', projects:'Projects', packages:'Packages', contact:'Contact', menu:'Open menu', langLabel:'Switch language to Arabic', home:'Karrar Saleh — home' },
       hero: {
         label:'Portfolio', available:'Available for freelance',
         line1:"HI, I'M", line2:'KARRAR',
@@ -372,6 +382,16 @@ const CONFIG = {
           { quote:"Karrar understood our school's identity from the first brief. Our social media looks professional and consistent now.", name:'', role:'School Administration' },
           { quote:'Fast delivery, creative ideas, and designs that match the energy of our team.', name:'', role:'Sports Club' },
           { quote:'His travel offer designs increased engagement on our page. Highly recommended.', name:'', role:'Travel Agency' }
+        ]
+      },
+      packages: {
+        label:'Packages', title:'Packages for you', intro:'Pick the package that fits your project, or message me on WhatsApp for a custom quote.',
+        priceNote:'Prices on request — message me on WhatsApp and I will send you a quote within one working day.',
+        cta:'Order this package',
+        items:[
+          { title:'Monthly Social Media', tag:'', desc:'A consistent daily presence for your pages.', features:['12 post designs','Weekly stories','Scheduling and publishing','Simple monthly report'] },
+          { title:'Logo & Identity', tag:'', desc:'A complete logo and identity for your project.', features:['Logo design','Colors and fonts','Print and web ready files','Identity usage guide'] },
+          { title:'Campaigns & Ads', tag:'Most requested', desc:'A complete campaign that reaches your audience.', features:['Full campaign visuals','Short motion video','AI-generated images','Follow-up and improvement'] }
         ]
       },
       contact: {
@@ -439,6 +459,14 @@ html[lang="ar"] .sec-label{letter-spacing:0;font-size:.95rem}
 .sec-head .end{margin-inline-start:auto}
 
 /* ---------- Pill buttons (gradient border, gradient shift on hover) ---------- */
+.wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .3s} .wa-float:hover{transform:scale(1.1)} .wa-float svg{width:32px;height:32px}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.pkg-card{background:#fff;border:1px solid var(--card-line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.pkg-card.featured{border:2px solid var(--purple)}
+.pkg-card h3{font-size:1.25rem;margin:8px 0 6px}
+.pkg-card p{color:var(--muted);margin:0}
+.pkg-card ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.pkg-card .badge{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:700}
 .pill{--pill-bg:var(--dark);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:1em 1.8em;border-radius:999px;border:2px solid transparent;
   background:linear-gradient(var(--pill-bg),var(--pill-bg)) padding-box,var(--grad) border-box;background-size:100% 100%,300% 100%;background-position:0 0,0 0;
   color:#fff;font-family:var(--f-body);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;line-height:1;white-space:nowrap;
@@ -781,6 +809,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <li><a href="#about" data-i18n="nav.about">من أنا</a></li>
         <li><a href="#services" data-i18n="nav.services">خدماتي</a></li>
         <li><a href="#projects" data-i18n="nav.projects">أعمالي</a></li>
+        <li><a href="#packages" data-i18n="nav.packages">الباقات</a></li>
         <li><a href="#contact" data-i18n="nav.contact">تواصل</a></li>
       </ul>
     </nav>
@@ -896,11 +925,22 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="t-row reveal"><div class="t-track" id="tTrack"></div></div>
 </section>
 
-<!-- ============ 06 CONTACT (light) ============ -->
+<!-- ============ 06 PACKAGES (light) ============ -->
+<section class="packages light" id="packages" aria-labelledby="pkgTitle">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">06</span><span class="sec-label" data-i18n="packages.label"></span></div>
+    <h2 class="display reveal" id="pkgTitle" data-i18n="packages.title"></h2>
+    <p class="reveal" data-i18n="packages.intro"></p>
+    <div class="pkg-grid" id="pkgGrid"></div>
+    <p class="muted reveal" data-i18n="packages.priceNote" style="margin-top:20px"></p>
+  </div>
+</section>
+
+<!-- ============ 07 CONTACT (light) ============ -->
 <section class="contact dark blobs" id="contact" aria-labelledby="cTitle">
   <div class="shape" data-shape="globe" data-speed="-.16" style="--s:clamp(80px,11vw,180px);top:5%;inset-inline-end:3%;--d:-2s"></div>
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">06</span><span class="sec-label" data-i18n="contact.label"></span></div>
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">07</span><span class="sec-label" data-i18n="contact.label"></span></div>
     <h2 class="display contact-title reveal" id="cTitle" data-i18n="contact.title"></h2>
     <div class="contact-grid">
       <div class="reveal">
@@ -924,10 +964,10 @@ html.js .reveal.in{opacity:1;transform:none}
 </section>
 </main>
 
-<!-- ============ 07 FOOTER (dark) ============ -->
+<!-- ============ 08 FOOTER (dark) ============ -->
 <footer class="site-foot dark">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num" aria-hidden="true">07</span><span class="sec-label" data-i18n="footer.label"></span></div>
+    <div class="sec-head"><span class="sec-num" aria-hidden="true">08</span><span class="sec-label" data-i18n="footer.label"></span></div>
     <div class="outline-box"><span class="outline-name fit" data-fit-max=".5" data-i18n="footer.name"></span></div>
     <nav class="foot-social" id="footSocial" aria-label="Social"></nav>
   </div>
@@ -1244,6 +1284,11 @@ function renderGrid() {
   markLoaded(box);
 }
 
+function renderPackages() {
+  const box = $('#pkgGrid'); if (!box) return;
+  box.innerHTML = t('packages.items').map((p) =>
+    `<article class="pkg-card${p.tag ? ' featured' : ''}"><div>${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div><a class="pill" data-social="whatsapp" target="_blank" rel="noopener">${esc(t('packages.cta'))}</a></article>`).join('');
+}
 function renderTestimonials() {
   const colors = ['var(--lime)', 'var(--pink)', 'var(--orange)'];
   const cards = (dup) => t('testimonials.items').map((r, i) =>
@@ -1301,7 +1346,7 @@ function applyLang(lang) {
   $('meta[name="description"]').setAttribute('content', t('meta.description'));
   $$('#langBtn [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
 
-  renderPortrait(); renderMarquees(); renderTools(); renderServices();
+  renderPortrait(); renderMarquees(); renderTools(); renderServices(); renderPackages();
   try { localStorage.setItem('karrar-lang', lang); } catch (e) {}
   renderTabs(); renderFeatured(); renderGrid(); renderTestimonials(); renderSocials();
   $$('.dw-src').forEach(wrapWords);
@@ -1736,5 +1781,6 @@ if (finePointer) {
 }
 })();
 </script>
+<a class="wa-float" data-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.4c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.6 2 2.7 2.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .8-.4 1.6-1.1 1.9-.8.4-1.9.4-3.4-.2-2.3-1-4.1-3.1-4.8-4.6-.6-1.3-.4-2.5.2-3.2Z" fill="currentColor"/></svg></a>
 </body>
 </html>
