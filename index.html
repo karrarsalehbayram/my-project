@@ -20,6 +20,7 @@
 <meta name="twitter:title" content="Karrar Saleh — Social Media Designer & AI Specialist">
 <meta name="twitter:description" content="Social media design, logos, prints, ad campaigns and AI-powered motion graphics.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="preload" as="image" href="img/karrar.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lalezar&family=Space+Grotesk:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap">
@@ -516,7 +517,7 @@ html[lang="ar"] .hero-title.stack .ln + .ln{margin-top:-.28em}
 .portrait img,.portrait .sil{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .portrait .fig{position:absolute;inset:0}
 /* pop-out: everything above the disc centre shows, below it only what's inside the disc (disc = 88% wide, 3% from bottom → centre at 64% height) */
-.portrait .fig img{-webkit-mask:linear-gradient(#000,#000) top/100% 64% no-repeat,radial-gradient(closest-side,#000 calc(100% - 1px),transparent) center bottom 3%/88% 66% no-repeat;mask:linear-gradient(#000,#000) top/100% 64% no-repeat,radial-gradient(closest-side,#000 calc(100% - 1px),transparent) center bottom 3%/88% 66% no-repeat;filter:drop-shadow(0 18px 24px rgba(28,31,74,.25))}
+.portrait .fig::before{content:"";position:absolute;left:4%;right:4%;top:0;bottom:0;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,transparent 78%)} .portrait .fig img{mask:none;-webkit-mask:none;filter:drop-shadow(0 18px 24px rgba(28,31,74,.25))}
 .camps{display:flex;flex-direction:column;gap:clamp(44px,6vw,80px)}
 .camp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:clamp(16px,2vw,24px);padding-bottom:14px;border-bottom:1px solid var(--card-line)}
 .camp-head h3{font-family:var(--f-head);font-weight:400;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.2}
@@ -669,7 +670,7 @@ html[lang="ar"] .card-info h3{line-height:1.35}
 .t-title{display:flex;flex-wrap:wrap;align-items:center;gap:.25em;font-size:clamp(2.6rem,7.8vw,7.4rem);margin-bottom:clamp(40px,5vw,72px)}
 .t-emoji{display:inline-block;font-size:1.05em;line-height:1;animation:wobble 3.2s ease-in-out infinite;transform-origin:70% 80%}
 @keyframes wobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}}
-.t-row{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.t-row{overflow:hidden;direction:ltr;min-height:280px;background:var(--light);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .t-track{display:flex;align-items:stretch;width:max-content;animation:mq 70s linear infinite}
 .t-row:hover .t-track,.t-row:focus-within .t-track{animation-play-state:paused}
 .t-card{width:clamp(290px,34vw,460px);margin-inline:clamp(8px,1vw,12px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(26px,3vw,40px);border-radius:var(--radius);border:1px solid var(--card-line);background:#fff;box-shadow:var(--shadow);transition:transform .5s var(--ease)}
@@ -961,7 +962,7 @@ const root = document.documentElement;
 root.classList.add('js');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let currentLang = C.defaultLang;           // language choice kept in memory only
+let currentLang = (function(){ try { return localStorage.getItem('karrar-lang') || C.defaultLang; } catch (e) { return C.defaultLang; } })();
 const state = { tab: 'social', sub: 'sports', lbList: [], lbIndex: 0, lastFocus: null };
 
 const t = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), T[currentLang]) ?? path;
@@ -1301,11 +1302,13 @@ function applyLang(lang) {
   $$('#langBtn [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
 
   renderPortrait(); renderMarquees(); renderTools(); renderServices();
+  try { localStorage.setItem('karrar-lang', lang); } catch (e) {}
   renderTabs(); renderFeatured(); renderGrid(); renderTestimonials(); renderSocials();
   $$('.dw-src').forEach(wrapWords);
   if (state.lbOpen) showLb();
 
   layout();
+  observeReveals(); revealVisible(); setTimeout(revealVisible, 900);
   // re-measure once the language's web fonts are ready
   const fonts = lang === 'ar'
     ? [['400 60px Lalezar', 'أنا كرار'], ['400 16px Tajawal', 'أ']]
@@ -1477,6 +1480,9 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries =
 function observeReveals(scope = document) {
   $$('.reveal:not(.in)', scope).forEach(el => io ? io.observe(el) : el.classList.add('in'));
 }
+function revealVisible() {
+  $$('.reveal:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.95 && r.bottom > 0) el.classList.add('in'); });
+}
 
 function runCounters() {
   $$('.cnt').forEach(el => {
@@ -1612,7 +1618,8 @@ renderShapes();
 shapes = $$('.shape[data-speed]').map(el => ({ el, host: el.closest('section') || el.parentElement, speed: parseFloat(el.dataset.speed) }));
 initDissolve();
 applyLang(currentLang);
-observeReveals();
+observeReveals(); revealVisible(); setTimeout(revealVisible, 900);
+addEventListener('scroll', revealVisible, { passive: true });
 if (io) {
   const cio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { runCounters(); cio.disconnect(); } }, { threshold: 0.4 });
   cio.observe($('#counters'));
